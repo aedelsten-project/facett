@@ -1,0 +1,33 @@
+# The SI of several runs with the environment's response: h2_si.toml's complete CASCI as two CASSCF runs of one spin,
+# both weighted on the ground state (so in its environment), 10 and 5 roots. The runs span the same CI space: the SI
+# keeps 10 states, the 10 of h2_si.toml, and their coupled excitations must be MC-RPA's (h2_rpa.toml), now through the
+# densities between the runs and the generalized eigenproblem.
+[system]
+system = "h2.inp"
+pe-potential = "2h2o.pot"
+no-eef = true
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-11
+
+[[stage]]
+method = "casscf"
+cas = [2, 4]
+roots = 10
+weights = "1,0,0,0,0,0,0,0,0,0"
+max-orbital-gradient = 1e-9
+energy-change = 1e-13
+ci-residual = 1e-10
+
+[[stage]]
+method = "casscf"
+cas = [2, 4]
+roots = 5
+weights = "1,0,0,0,0"
+max-orbital-gradient = 1e-9
+energy-change = 1e-13
+ci-residual = 1e-10
+
+[[stage]]
+method = "si"

@@ -1,0 +1,23 @@
+* I 2P fine structure: SO-RASSI with AMFI over a doublet SA-CASSCF(5,3), X2C, point nucleus.
+&GATEWAY
+  Coord
+  1
+  bohr
+  I 0.0 0.0 0.0
+  Basis = ANO-RCC-VTZP
+  Group = NoSym
+  RX2C
+  AMFI
+&SEWARD
+&SCF
+  Charge = -1
+&RASSCF
+  Spin = 2
+  nActEl = 5 0 0
+  Inactive = 24
+  Ras2 = 3
+  CIRoot = 3 3 1
+>> COPY $Project.JobIph JOB001
+&RASSI
+  Nr of JobIph = 1 3; 1 2 3
+  SpinOrbit

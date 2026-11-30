@@ -1,0 +1,28 @@
+[package]
+name = "ci"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Configuration interaction: the engine interface, Davidson, the determinant
+# engine and the CSF layer, MPI-distributed.
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten_mpi = { workspace = true }
+aedelsten = { workspace = true }
+runtime = { path = "../runtime" }
+report = { path = "../report" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }
+
+[features]
+mpi = ["runtime/mpi"]
+# The brute-force oracles (`reference`, `ic_reference`) for other crates' tests: enabled only through their
+# dev-dependencies, never in a production build.
+test-support = []
+# A timed barrier before every exchange of CI vectors between ranks, so the timing table shows the waiting for the
+# slowest rank apart from the transfer. Costs one barrier per exchange; off by default.
+profile = []

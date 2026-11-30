@@ -1,0 +1,15 @@
+[package]
+name = "orbitals"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Orbital sets as methods hand them on, and the orbital-space linear algebra they share.
+
+[dependencies]
+aedelsten = { workspace = true }
+report = { path = "../report" }
+
+[dev-dependencies]
+aedelsten_mpi = { workspace = true }

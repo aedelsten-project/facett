@@ -1,0 +1,17 @@
+{
+  "title": "Facett: a quantum chemistry program for molecules and embedded clusters",
+  "upload_type": "software",
+  "description": "Facett is a quantum chemistry program for molecules and for embedded clusters, written in Rust and built on the Ädelsten integral library. It runs restricted and unrestricted Hartree-Fock and Kohn-Sham SCF, CASCI and state-averaged CASSCF, CASPT2 and NEVPT2 (single- and multi-state), MP2 with its natural orbitals, the state interaction with spin-orbit coupling (X2C one-electron terms and the atomic mean field), linear response (TDHF, TDDFT, multiconfigurational RPA), analytic nuclear gradients of SCF energies and geometry optimization, embedding by point multipoles, polarizable sites and ab initio model potentials (made self-consistently for a crystal's ions), and the spin-free X2C Hamiltonian, with MPI parallelism. Part of the Ädelsten project.",
+  "creators": [
+    {"name": "Larsson, Ernst D.", "orcid": "0000-0001-7655-2993"}
+  ],
+  "contributors": [
+    {"name": "Claude (Anthropic)", "type": "Other"}
+  ],
+  "license": "MIT",
+  "keywords": ["quantum chemistry", "CASSCF", "CASPT2", "NEVPT2", "spin-orbit coupling", "embedding", "ab initio model potentials", "polarizable embedding", "X2C", "Rust"],
+  "related_identifiers": [
+    {"identifier": "https://gitlab.com/aedelsten/facett", "relation": "isIdenticalTo", "scheme": "url"},
+    {"identifier": "10.5281/zenodo.24585065", "relation": "requires", "scheme": "doi"}
+  ]
+}

@@ -1,0 +1,31 @@
+# UKS of NH2/cc-pVDZ (C2v, doublet, 2B1) with LDA, PBE, TPSS and B3LYP, each from its own guess.
+[system]
+system = "nh2.inp"
+symmetry = "auto"
+# Integral screening tightened so the comparison with PySCF is the grid and the functionals alone.
+schwarz-threshold = 1e-14
+overlap-threshold = 1e-16
+
+[[stage]]
+method = "scf"
+xc = "lda"
+multiplicity = 2
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "scf"
+xc = "pbe"
+multiplicity = 2
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "scf"
+xc = "tpss"
+multiplicity = 2
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "scf"
+xc = "b3lyp"
+multiplicity = 2
+max-orbital-gradient = 2e-10

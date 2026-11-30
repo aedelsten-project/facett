@@ -1,0 +1,18 @@
+version = 1
+
+# Files that cannot carry a header comment: this program's own documentation, build metadata and test data.
+[[annotations]]
+path = [
+    "README.md",
+    "CHANGELOG.md",
+    "manual/**",
+    "**/Cargo.toml",
+    "Cargo.lock",
+    ".gitignore",
+    ".zenodo.json",
+    ".cargo/**",
+    "REUSE.toml",
+    "tests/**",
+]
+SPDX-FileCopyrightText = "2026 Ernst D. Larsson"
+SPDX-License-Identifier = "MIT"

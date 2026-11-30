@@ -1,0 +1,20 @@
+[package]
+name = "runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Process-level services: the communicators (aedelsten_mpi), the memory budget, the temporary directory; the counting
+# allocator (instrumentation::memory) installed.
+
+[dependencies]
+arrays = { workspace = true }
+aedelsten_mpi = { workspace = true }
+instrumentation = { workspace = true }
+
+[features]
+mpi = ["aedelsten_mpi/mpi"]
+# Helpers for other crates' tests (per-thread allocation counts, MPI set up once): enabled only
+# through their dev-dependencies, never in a production build.
+test-support = ["instrumentation/thread-counts"]

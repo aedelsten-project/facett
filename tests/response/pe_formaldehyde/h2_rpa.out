@@ -1,0 +1,381 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     h2.inp
+  Basis functions           4
+  Contraction               general
+  Job                       3 stages: SCF, then CASSCF, then Response
+  Method                    Hartree-Fock, restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-11 (largest error element), at most 128 iterations
+  Electrons                 2
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Environment               external multipoles, polarizable sites (dipoles without the effective external field: --eef off)
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Start                     model Fockian
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+  Temporary files           /var/folders/zv/l2sd7x393rj7_d40twnvnxww0000gn/T/
+  Potential file            2h2o.pot: 6 sites, multipoles to order 2, dipole-dipole polarizabilities, exclusions in 2 groups
+
+Integral scratch
+----------------
+  Size                      1.0 MiB, measured from the basis, the floor; measured 0.0 MiB (0.00 s)
+  Set by                    mixed active-space Fock (4 active): the quartet 0.0 MiB, its row 0.0 MiB, tables 0.0 MiB
+    Shells                  s 3x2, s 3x2 | s 3x2, s 3x2   (l, primitives x contracted)
+  Per operation             ERI data 0.0 MiB; restricted Fock 0.0 MiB; active-space Fock (4 active) 0.0 MiB; mixed active-space Fock (4 active) 0.0 MiB; general Fock 0.0 MiB; general Fock of 18 densities 0.0 MiB
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 864 B
+  shell pairs               480 B
+  scratch                   1.0 MiB
+  external multipoles       1.5 KiB
+  polarizable sites         624 B
+  polarization              5.3 KiB
+  Total                     1.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    1.0 MiB  scratch included
+  Integrals, stored ERIs              2.2 KiB
+  Other                               117.6 KiB  the rest of the heap, measured
+  Planned                             1.1 MiB (persistent)
+  Left while it runs                  2.00 GiB of 2.00 GiB
+  Left after it                       2.00 GiB of 2.00 GiB (its phases freed)
+  Field integrals                     of a rank's 6 sites (rank 0's): 6 in memory (1.4 KiB)
+    all kept with                     --memory 0.1 (2.7 KiB a rank, 2.7 KiB for the node's 1 ranks)
+  Kept for the stages                 18.2 KiB (CASSCF's least, estimated)
+  Heap, Setup               1.1 MiB at most (planned 1.1 MiB), 1.1 MiB held after it (measured)
+
+Stage 1 of 3: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+  Environment               self-consistent once the density changes by at most 1.0e-10 between accepted iterations
+  Induced dipoles           solved in each iteration to 0.01 times the largest error, between 1e-8 and 1e-3; converged only at 1e-8
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            1.1 MiB (measured: what the process holds before this plan)
+  Solver history                      7.7 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             7.7 KiB (persistent)
+  Left while it runs                  2.00 GiB of 2.00 GiB
+  Left after it                       2.00 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              1.7 KiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 2.2 KiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                              dipoles (to)   time (s)
+     1         -1.1171403804                  4.361e-2    1.201e-1  start                                 6 (1e-8)       0.00
+     2         -1.1230852510    -5.9449e-3    6.573e-3    1.745e-2  ADIIS                                 2 (1e-3)       0.00
+     3         -1.1232295286    -1.4428e-4    4.247e-4    1.115e-3  ADIIS+DIIS (17%)                      3 (2e-4)       0.00
+     4         -1.1232302544    -7.2583e-7    1.042e-4    2.862e-4  quasi-Newton (0)                      3 (1e-5)       0.00
+     5         -1.1232303043    -4.9848e-8    3.420e-6    9.271e-6  quasi-Newton (1)                      3 (3e-6)       0.00
+     6         -1.1232303043   -3.8256e-11    5.394e-7    1.505e-6  quasi-Newton (2)                      3 (9e-8)       0.00
+     7         -1.1232303043   -9.1882e-13    3.686e-9    9.567e-9  quasi-Newton (3)                      2 (2e-8)       0.00
+     8         -1.1232303043      0.0000e0    3.686e-9    9.567e-9  best density, exact                   1 (1e-8)       0.00
+     9         -1.1232303043   -2.2204e-16   3.282e-10   8.100e-10  quasi-Newton (4)                      1 (1e-8)       0.00
+    10         -1.1232303043      0.0000e0   4.267e-13   8.847e-13  quasi-Newton (5)                      1 (1e-8)       0.00
+  Largest error within the threshold, density change 8.9e-10: continuing (the induced dipoles)
+    11         -1.1232303043    4.4409e-16   1.749e-15   3.698e-15  quasi-Newton (6)                      1 (1e-8)       0.00
+Converged to energy -1.1232303043
+
+Result
+------
+  Final energy              -1.1232303043 Eh
+  Converged                 yes
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  H1                 H2
+  ---------------    ---------------
+   1s      0.4020     1s      0.4177
+   2s      0.5291     2s      0.6511
+  ---------------    ---------------
+  Sum      0.9312    Sum      1.0688
+  Charge   0.0688    Charge  -0.0688
+
+  Centre      Charge   Valence
+  ----------------------------
+  H1          0.0688    1.0000
+  H2         -0.0688    1.0000
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  H1-H2       0.9953
+
+  Orbital file              /private/var/folders/zv/l2sd7x393rj7_d40twnvnxww0000gn/T/facett-test-h2_polarizable_si-56922/h2.scf.h5
+  Heap, 1. SCF              1.2 MiB at most (planned 1.1 MiB), 1.1 MiB held after it (measured)
+
+Stage 2 of 3: CASSCF
+--------------------
+
+CASSCF
+------
+  Orbitals                  the SCF of this run (SCF energy -1.1232303043)
+  Orbital spaces            0 inactive, 4 active, 0 secondary (CAS around the Fermi level)
+  Active orbitals           1 2 3 4 (in the file's numbering)
+  By occupation             1 (2.000000, -0.582086), 2 (0.000000, 0.230383), 3 (0.000000, 0.949200), 4 (0.000000, 1.436233) (occupation, energy)
+  Active space              CAS(2,4), 2S+1 = 1, M_s = 0
+  Environment               polarizable embedding (induced dipoles), state-averaged (the states' weighted average density), self-consistent in the macro-iterations once the density changes by less than 1.0e-8
+  Induced dipoles           solved in each iteration to 0.01 times the largest gradient element, between 1e-8 and 1e-3; converged only at 1e-8
+
+Memory plan: CASSCF stage (per rank)
+------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            1.2 MiB (measured: what the process holds before this plan)
+  Orbital step                        10.2 KiB  gradient, perturbative model, quasi-Newton, rotation, at most
+  CI solver                           11.0 KiB  Davidson 8 vectors per root
+  CI passes                           768 B  4 vectors per pass
+  Planned                             22.0 KiB (persistent)
+  Left while it runs                  2.00 GiB of 2.00 GiB
+  Left after it                       2.00 GiB of 2.00 GiB (its phases freed)
+  Active-space solver       CI (CSFs), dimension 10, 1 root(s)
+  Rotations                 0 (frozen orbitals, rotations within a space and between labels excluded)
+  iter                   E           dE      max|g|    max step  solver       CI  step   QN   time (s)            E_env        |dD|   dipoles to
+     1       -1.1496452496            -     0.000e0     0.000e0      0   1.0e-10    PT    0       0.00    -0.0039677626    7.343e-1         1e-8
+     2       -1.1496573970    -1.215e-5     0.000e0     0.000e0      1    1.0e-3    PT    0       0.00    -0.0039919459    1.062e-2         1e-8
+     3       -1.1496576331    -2.361e-7     0.000e0     0.000e0      1    1.1e-4    PT    0       0.00    -0.0039921790    2.931e-4         1e-8
+     4       -1.1496576387    -5.541e-9     0.000e0     0.000e0      2    1.5e-5    PT    0       0.00    -0.0039926699    2.548e-4         1e-8
+     5       -1.1496576387   +1.110e-15     0.000e0     0.000e0      0    2.4e-6    PT    0       0.00    -0.0039926699   8.573e-16         1e-8
+     6       -1.1496576387   -4.834e-13     0.000e0     0.000e0      4   1.0e-10    PT    0       0.00    -0.0039926735    2.283e-6         1e-8
+     7       -1.1496576387   -4.441e-16     0.000e0     0.000e0      0    2.2e-8    PT    0       0.00    -0.0039926735   1.001e-16         1e-8
+     8       -1.1496576387   +1.554e-15     0.000e0     0.000e0      2   1.0e-10    PT    0       0.00    -0.0039926736    1.613e-8         1e-8
+     9       -1.1496576387   -8.882e-16     0.000e0     0.000e0      0    1.2e-9    PT    0       0.00    -0.0039926736   8.035e-16         1e-8
+    10       -1.1496576387     +0.000e0     0.000e0     0.000e0      0   1.0e-10    PT    0       0.00    -0.0039926736   1.343e-15         1e-8
+
+CASSCF result
+-------------
+  Converged                 yes, after 10 macro-iterations (largest gradient element 0e0)
+  Energy                    -1.1496576387 Eh
+  E_env                     -0.0039926736 Eh (the environment's energy of the averaged density, included above and in each state's)
+  Natural occupations       1.9657 0.0302 0.0038 0.0003 (averaged density; the active orbitals below are these, in this order)
+
+State 1
+-------
+  Energy                    -1.1496576387 Eh
+  <S^2>                     0.000000
+  Natural occupations       1.9657 0.0302 0.0038 0.0003
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 4, as above)
+  Occupation   Coefficient      Weight
+  2000           -0.991393    0.982861
+  0200            0.122882    0.015100
+
+  Occupation strings: 2 doubly occupied, 0 empty, u/d an open shell coupled up/down (genealogical, in orbital order).
+
+State 1 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  H1                 H2
+  ---------------    ---------------
+   1s      0.4172     1s      0.4296
+   2s      0.5202     2s      0.6330
+  ---------------    ---------------
+  Sum      0.9375    Sum      1.0625
+  Charge   0.0625    Charge  -0.0625
+
+  Centre      Charge   Valence
+  ----------------------------
+  H1          0.0625    0.9364
+  H2         -0.0625    0.9364
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  H1-H2       0.9322
+
+  Orbital file              /private/var/folders/zv/l2sd7x393rj7_d40twnvnxww0000gn/T/facett-test-h2_polarizable_si-56922/h2.casscf.h5
+  Heap, 2. CASSCF           1.2 MiB at most (planned 1.2 MiB), 1.1 MiB held after it (measured)
+
+Stage 3 of 3: Response
+----------------------
+  Reference                 the CI solved again in the CASSCF's orbitals to 1e-10 (converged at its start): -1.1496576387 Eh, 1.332e-14 from the CASSCF's
+
+Linear response
+---------------
+  Method                    MC-RPA (CASSCF linear response), single state
+  Embedding                 polarizable: the CASSCF's converged dipoles in h1, the induced dipoles respond to the transition density
+  Parameters                0 orbital rotations, 9 configurations (less the reference)
+  Convergence               residual norm below 1e-9 per root or frequency component, at most 100 iterations
+  Start                     unit vectors on the lowest ratios e/s of E's and S's diagonals, degenerate sets whole
+  Preconditioner            the inverse of [e, -omega s; -omega s, e]; e the orbital rotations' one-index approximation, H_II - E0 for the configurations
+  ERI walks                 stored; up to 9 pairs of products a walk, two densities each
+
+Memory plan: Linear response (per rank)
+---------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            1.2 MiB (measured: what the process holds before this plan)
+  E2 products                         66.6 KiB  the integrals with two active indices (their active columns; whole, 2 m^2 per active pair on its rank), the reference's matrices, 9 pairs of products a walk (6 n^2 each)
+  Response excitations: Subspace      25.0 KiB  9 vectors per basis, the roots' vectors and residuals
+  Planned                             91.6 KiB (persistent + phase "Response excitations")
+  Left while it runs                  2.00 GiB of 2.00 GiB
+  Left after it                       2.00 GiB of 2.00 GiB (its phases freed)
+  Reference integrals       3 walks of 12 densities (the integrals with two active indices, F^I and F^A)
+
+  Excitations: 9 roots, a subspace of 9 vectors per basis
+   Iter  Products  Largest residual    Open      Lowest omega
+      1         9         4.412e-12       0      0.5553864608
+  Excitations converged     1 iterations, 9 pairs of products, 1 walk of 18 densities
+  Subspace                  started from 9 vectors per basis, no collapse
+
+  Levels: roots within 1e-5 Eh of a level's lowest; f summed over a level's roots
+  Level    Roots        omega (Eh)        (eV)            f          f_x          f_y          f_z   Residual  Weights X+ S X- (orbitals q -> p; configurations)
+      1        1      0.5553864608    15.11284    6.6694e-1    4.7931e-3    6.6061e-1    1.5328e-3   4.41e-12  orbitals -0.000; configurations 1.000: ud00 (0.745), u00d (0.244)
+      2        2      1.0300541374    28.02920    2.1312e-5    1.5316e-7    2.1110e-5    4.8980e-8   1.57e-12  orbitals -0.000; configurations 1.000: 0200 (0.733), 0u0d (0.243)
+      3        3      1.1828454653    32.18686    8.3487e-9   6.0000e-11    8.2696e-9   1.9188e-11   1.54e-12  orbitals -0.000; configurations 1.000: u0d0 (0.960), 0u0d (0.032)
+      4        4      1.4462388386    39.35416    1.5134e-2    1.0877e-4    1.4991e-2    3.4782e-5   7.60e-13  orbitals -0.000; configurations 1.000: 0ud0 (0.448), u00d (0.345)
+      5        5      1.8248418695    49.65648    9.7765e-3    7.0261e-5    9.6838e-3    2.2469e-5   8.86e-13  orbitals -0.000; configurations 1.000: u00d (0.396), 0ud0 (0.364)
+      6        6      2.1154230130    57.56359    9.6087e-5    6.9055e-7    9.5175e-5    2.2083e-7   8.01e-13  orbitals -0.000; configurations 1.000: 0u0d (0.436), 0002 (0.318)
+      7        7      2.2233515859    60.50048    1.4146e-6    1.0166e-8    1.4012e-6    3.2511e-9   4.14e-12  orbitals -0.000; configurations 1.000: 0020 (0.932), 0002 (0.053)
+      8        8      2.8178745017    76.67827    1.0968e-3    7.8825e-6    1.0864e-3    2.5208e-6   1.13e-12  orbitals -0.000; configurations 1.000: 00ud (0.790), 0ud0 (0.182)
+      9        9      3.1475941916    85.65040    1.2193e-5    8.7627e-8    1.2077e-5    2.8023e-8   6.28e-13  orbitals -0.000; configurations 1.000: 0002 (0.621), 0u0d (0.287)
+  f = 2/3 omega |<0|-r|n>|^2 (length form); the highest level is complete only if the next root lies above its window.
+  States file               /private/var/folders/zv/l2sd7x393rj7_d40twnvnxww0000gn/T/facett-test-h2_polarizable_si-56922/h2.states.h5 (0.0 MB)
+  Heap, 3. Response         1.3 MiB at most (planned 1.3 MiB), 1.1 MiB held after it (measured)
+
+Timing
+------
+  seconds                                     calls      time
+  Setup                                           1    0.0010
+    Input and core AIMP setup                     1    0.0001
+    polarization::static_field                    1    0.0000
+    Shell pairs                                   1    0.0000
+    Scratch                                       1    0.0000
+    Overlap integrals                             1    0.0000
+      oneint::overlap                             1    0.0000
+    Kinetic energy integrals                      1    0.0000
+      oneint::kinetic                             1    0.0000
+    Nuclear attraction integrals                  1    0.0001
+      oneint::point_charge                        1    0.0001
+    Point charges / multipoles                    1    0.0000
+      oneint::external_multipole                  1    0.0000
+    Stored ERIs                                   1    0.0000
+      eri::in_memory::rows                        1    0.0000
+  SCF                                             1    0.0059
+    Model Fock guess                              1    0.0040
+      oneint::projection_overlap                  1    0.0000
+    SCF iterations                                1    0.0013
+      oneint::electric_field                      1    0.0000
+      polarization::kept_fields                  11    0.0000
+      polarization::site_fields                  11    0.0000
+      polarization::solve                        11    0.0000
+      polarization::kept_operators               11    0.0000
+      polarization::site_operators               11    0.0000
+      SCF history update                         11    0.0000
+      SCF step                                    9    0.0000
+    Orbital file                                  1    0.0005
+  CASSCF                                          1    0.0052
+    Active-space integrals                       11    0.0000
+      Active-space J/K and transformation        11    0.0000
+    CI (Davidson)                                11    0.0001
+    polarization::kept_fields                    11    0.0000
+    polarization::site_fields                    11    0.0000
+    polarization::solve                          11    0.0000
+    polarization::kept_operators                 11    0.0000
+    polarization::site_operators                 11    0.0000
+    Active Fock matrix (J/K of D_A)              10    0.0000
+    Orbital gradient                             10    0.0000
+    Orbital step                                 10    0.0001
+      Perturbative super-CI model                10    0.0000
+      Quasi-Newton (L-BFGS)                      10    0.0000
+    Orbital rotation and orthonormalization       9    0.0000
+    Orbital file                                  1    0.0005
+  Response                                        1    0.0011
+    Active-space J/K and transformation           1    0.0000
+    oneint::moment                                1    0.0000
+    Response excitations                          1    0.0003
+      Response E2 products (CASSCF)               1    0.0002
+        polarization::kept_fields                 9    0.0000
+        polarization::site_fields                 9    0.0000
+        polarization::solve                       9    0.0000
+        polarization::kept_operators              9    0.0000
+        polarization::site_operators              9    0.0000
+    Orbital file                                  1    0.0005
+  Wall time (rank 0): 0.0 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           14.3 MiB
+  Peak Rust heap                         1.3 MiB
+  Other (C++ solver, libraries)         13.1 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak     1.1 MiB     1.1 MiB
+                            held after                 1.1 MiB
+  1. SCF                          peak     1.1 MiB     1.2 MiB
+                            held after                 1.1 MiB
+  2. CASSCF                       peak     1.2 MiB     1.2 MiB
+                            held after                 1.1 MiB
+  3. Response                     peak     1.3 MiB     1.3 MiB
+                            held after                 1.1 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] J.S. Binkley, J.A. Pople, W.J. Hehre. J. Am. Chem. Soc. 102 (1980) 939-947. doi:10.1021/ja00523a008
+    [4] P.-O. Widmark, P.-A. Malmqvist, B.O. Roos. Theor. Chim. Acta 77 (1990) 291-306. doi:10.1007/bf01120130
+  Integrals
+    [5] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [6] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  Polarizable embedding
+    [7] J. M. Olsen, K. Aidas, J. Kongsted, "Excited states in solution through polarizable embedding", J. Chem. Theory Comput. 6, 3721-3734 (2010). doi:10.1021/ct1003803
+    [8] M. R. Hestenes, E. Stiefel, "Methods of conjugate gradients for solving linear systems", J. Res. Natl. Bur. Stand. 49, 409-436 (1952). doi:10.6028/jres.049.044
+  SCF
+    [9] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [10] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [11] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [12] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [13] X. Hu, W. Yang, "Accelerating self-consistent field convergence with the augmented Roothaan-Hall energy function", J. Chem. Phys. 132, 054109 (2010). doi:10.1063/1.3304922
+    [14] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [15] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [16] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [17] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+        also for: CASSCF
+    [18] R. S. Dembo, S. C. Eisenstat, T. Steihaug, "Inexact Newton methods", SIAM J. Numer. Anal. 19, 400-408 (1982). doi:10.1137/0719025
+        also for: CASSCF
+  Population analysis
+    [19] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [20] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [21] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Configuration interaction
+    [22] P. J. Knowles, N. C. Handy, "A new determinant-based full configuration interaction method", Chem. Phys. Lett. 111, 315-321 (1984). doi:10.1016/0009-2614(84)85513-X
+    [23] J. Olsen, B. O. Roos, P. Jørgensen, H. J. Aa. Jensen, "Determinant based configuration interaction algorithms for complete and restricted configuration interaction spaces", J. Chem. Phys. 89, 2185-2192 (1988). doi:10.1063/1.455063
+    [24] E. R. Davidson, "The iterative calculation of a few of the lowest eigenvalues and corresponding eigenvectors of large real-symmetric matrices", J. Comput. Phys. 17, 87-94 (1975). doi:10.1016/0021-9991(75)90065-0
+    [25] J. Olsen, P. Jørgensen, J. Simons, "Passing the one-billion limit in full configuration-interaction (FCI) calculations", Chem. Phys. Lett. 169, 463-472 (1990). doi:10.1016/0009-2614(90)85633-N
+  CASSCF
+    [26] B. O. Roos, P. R. Taylor, P. E. M. Siegbahn, "A complete active space SCF method (CASSCF) using a density matrix formulated super-CI approach", Chem. Phys. 48, 157-173 (1980). doi:10.1016/0301-0104(80)80045-0
+    [27] C. Kollmar, K. Sivalingam, B. Helmich-Paris, C. Angeli, F. Neese, "A perturbation-based super-CI approach for the orbital optimization of a CASSCF wave function", J. Comput. Chem. 40, 1463-1470 (2019). doi:10.1002/jcc.25801
+    [28] C. Angeli, S. Evangelisti, R. Cimiraglia, D. Maynau, "A novel perturbation-based complete active space-self-consistent-field algorithm: Application to the direct calculation of localized orbitals", J. Chem. Phys. 117, 10525-10533 (2002). doi:10.1063/1.1521434
+    [29] E. D. Hedegård, N. H. List, H. J. Aa. Jensen, J. Kongsted, "The multi-configuration self-consistent field method within a polarizable embedded framework", J. Chem. Phys. 139, 044101 (2013). doi:10.1063/1.4811835
+  Linear response
+    [30] J. Olsen, P. Jørgensen, "Linear and nonlinear response functions for an exact state and for an MCSCF state", J. Chem. Phys. 82, 3235-3264 (1985). doi:10.1063/1.448223
+    [31] P. Jørgensen, H. J. Aa. Jensen, J. Olsen, "Linear response calculations for large scale multiconfiguration self-consistent field wave functions", J. Chem. Phys. 89, 3654-3661 (1988). doi:10.1063/1.454885
+    [32] J. Olsen, H. J. Aa. Jensen, P. Jørgensen, "Solution of the large matrix equations which occur in response theory", J. Comput. Phys. 74, 265-282 (1988). doi:10.1016/0021-9991(88)90081-2
+    [33] T. Saue, H. J. Aa. Jensen, "Linear response at the 4-component relativistic level: Application to the frequency-dependent dipole polarizabilities of the coinage metal dimers", J. Chem. Phys. 118, 522-536 (2003). doi:10.1063/1.1522407
+    [34] B. Helmich-Paris, "CASSCF linear response calculations for large open-shell molecules", J. Chem. Phys. 150, 174121 (2019). doi:10.1063/1.5092613
+    [35] E. D. Hedegård, J. M. H. Olsen, S. Knecht, J. Kongsted, H. J. Aa. Jensen, "Polarizable embedding with a multiconfiguration short-range density functional theory linear response method", J. Chem. Phys. 142, 114113 (2015). doi:10.1063/1.4914922
+  BibTeX                    /private/var/folders/zv/l2sd7x393rj7_d40twnvnxww0000gn/T/facett-test-h2_polarizable_si-56922/h2.bib

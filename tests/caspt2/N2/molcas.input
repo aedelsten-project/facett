@@ -1,0 +1,19 @@
+&GATEWAY
+  Basis set
+    N.cc-pVDZ
+    N1 0.0 0.0 0.0
+    N2 0.0 0.0 2.068
+  End of Basis
+&SEWARD
+&SCF
+&RASSCF
+  Spin = 1
+  Nactel = 6 0 0
+  Inactive = 4
+  Ras2 = 6
+  CIRoot = 1 1 1
+&CASPT2
+  Frozen = 0
+  IPEA = 0.0
+  Imaginary = 0.0
+  Shift = 0.0

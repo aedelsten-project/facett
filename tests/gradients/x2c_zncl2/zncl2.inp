@@ -1,0 +1,9 @@
+Basis set
+  Zn.cc-pVDZ
+  Zn1 0.0 0.0 0.0
+End of Basis
+Basis set
+  Cl.cc-pVDZ
+  Cl1 0.3 0.0 3.9118
+  Cl2 0.0 0.2 -3.8
+End of Basis

@@ -1,0 +1,33 @@
+# O 3P fine structure: SO-SI with AMFI over a triplet and a singlet SA-CASSCF(4,3), X2C, point nucleus (started from
+# the closed-shell RHF, whose CAS(4,3) around the Fermi level is the three 2p).
+[system]
+system = "o.inp"
+x2c = true
+spin-orbit = "amfi"
+nucleus = "point"
+symmetry = "C1"
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "casscf"
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+ci-residual = 1e-10
+cas = [4, 3]
+multiplicity = 3
+roots = 3
+
+[[stage]]
+method = "casscf"
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+ci-residual = 1e-10
+cas = [4, 3]
+multiplicity = 1
+roots = 6
+
+[[stage]]
+method = "si"

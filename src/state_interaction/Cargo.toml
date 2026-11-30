@@ -1,0 +1,23 @@
+[package]
+name = "state_interaction"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# State interaction between CASSCF states, after Malmqvist (RASSI).
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten = { workspace = true }
+ci = { path = "../ci" }
+mcscf = { path = "../mcscf" }
+properties = { path = "../properties" }
+report = { path = "../report" }
+runtime = { path = "../runtime" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }
+
+[features]
+mpi = ["ci/mpi", "mcscf/mpi", "runtime/mpi"]

@@ -1,0 +1,9 @@
+Basis set
+  O.cc-pVDZ
+  O1 0.0 0.1 0.3
+End of Basis
+Basis set
+  H.cc-pVDZ
+  H1 0.0 1.6 -0.9
+  H2 0.2 -1.3 -1.0
+End of Basis

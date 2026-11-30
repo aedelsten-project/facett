@@ -1,0 +1,19 @@
+[package]
+name = "properties"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# One-electron properties and population analyses of a converged SCF.
+
+[dependencies]
+aedelsten = { workspace = true }
+constants = { workspace = true }
+instrumentation = { workspace = true }
+orbitals = { path = "../orbitals" }
+report = { path = "../report" }
+scf = { path = "../scf" }
+
+[dev-dependencies]
+aedelsten_mpi = { workspace = true }

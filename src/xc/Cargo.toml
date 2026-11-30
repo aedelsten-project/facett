@@ -1,0 +1,17 @@
+[package]
+name = "xc"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Exchange-correlation: functional selection (libxc), the integration grid, the Vxc builders.
+
+[dependencies]
+aedelsten = { workspace = true }
+constants = { workspace = true }
+instrumentation = { workspace = true }
+runtime = { path = "../runtime" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }

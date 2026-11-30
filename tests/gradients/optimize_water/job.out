@@ -1,0 +1,275 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     water.inp
+  Basis functions           24
+  Contraction               general
+  Job                       2 stages: SCF, then Optimize
+  Method                    Hartree-Fock, restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-10 (largest error element), at most 128 iterations
+  Electrons                 10
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Start                     model Fockian
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-14, overlap 1e-16
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.9 KiB
+  shell pairs               4.4 KiB
+  workspace                 64.0 MiB
+  Total                     64.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              2.5 MiB
+  Other                               132.2 KiB  the rest of the heap, measured
+  Planned                             66.7 MiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 307.1 KiB (SCF's least, estimated)
+  Heap, Setup               66.7 MiB at most (planned 66.7 MiB), 66.7 MiB held after it (measured)
+
+Stage 1 of 2: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            66.7 MiB (measured: what the process holds before this plan)
+  Solver history                      239.6 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             239.6 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              58.7 KiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 2.5 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1        -75.8648988009                  4.531e-2    3.413e-1  start                                0.00
+     2        -76.0110401684    -1.4614e-1    1.033e-2    6.768e-2  EDIIS                                0.00
+     3        -76.0165674122    -5.5272e-3    3.657e-3    3.316e-2  EDIIS+DIIS (68%)                     0.00
+     4        -76.0173343504    -7.6694e-4    1.578e-3    8.660e-3  EDIIS+DIIS (33%)                     0.00
+     5        -76.0174416586    -1.0731e-4    9.145e-4    8.048e-3  quasi-Newton (0)                     0.00
+     6        -76.0174867728    -4.5114e-5    1.069e-4    9.059e-4  quasi-Newton (1)                     0.00
+     7        -76.0174886039    -1.8310e-6    3.294e-5    2.738e-4  quasi-Newton (2)                     0.00
+     8        -76.0174888542    -2.5030e-7    9.152e-6    8.179e-5  quasi-Newton (3)                     0.00
+     9        -76.0174888641    -9.9437e-9    2.627e-6    1.923e-5  quasi-Newton (4)                     0.00
+    10        -76.0174888649   -7.4530e-10    2.617e-7    1.928e-6  quasi-Newton (5)                     0.00
+    11        -76.0174888649   -7.7733e-12    6.231e-8    4.553e-7  quasi-Newton (6)                     0.00
+    12        -76.0174888649   -4.9738e-13    1.645e-8    9.603e-8  quasi-Newton (7)                     0.00
+    13        -76.0174888649    8.5265e-14    3.143e-9    2.492e-8  quasi-Newton (8)                     0.00
+    14        -76.0174888649   -5.6843e-14   3.332e-10    2.744e-9  quasi-Newton (8)                     0.00
+    15        -76.0174888649    7.1054e-14   3.729e-11   2.825e-10  quasi-Newton (8)                     0.00
+    16        -76.0174888649   -7.1054e-14   8.456e-12   6.485e-11  quasi-Newton (8)                     0.00
+Converged to energy -76.0174888649
+
+Result
+------
+  Final energy              -76.0174888649 Eh
+  Converged                 yes
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  O1                 H1                 H2
+  ---------------    ---------------    ---------------
+   1s      2.0006     1s      1.0385     1s      1.0385
+   2s      1.8437     2s     -0.2943     2s     -0.2943
+   3s     -0.1170     2p      0.0772     2p      0.0772
+   2p      4.6564    ---------------    ---------------
+   3p     -0.0380    Sum      0.8214    Sum      0.8214
+   3d      0.0114    Charge   0.1786    Charge   0.1786
+  ---------------
+  Sum      8.3571
+  Charge  -0.3571
+
+  Centre      Charge   Valence
+  ----------------------------
+  O1         -0.3571    2.0627
+  H1          0.1786    1.0361
+  H2          0.1786    1.0361
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  O1-H1       1.0004    O1-H2       1.0004
+
+  Orbital file              /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_water/water.scf.h5
+  Heap, 1. SCF              67.0 MiB at most (planned 67.0 MiB), 66.7 MiB held after it (measured)
+
+Stage 2 of 2: Optimize
+----------------------
+
+Geometry optimization
+---------------------
+  Method                    RHF
+  Moving coordinates        9 of 9 (Cartesian, the input's frame)
+  Rigid motions             projected out (3 coordinates searched)
+  Hessian                   model (bonds, bends and torsions of the QM atoms and 0 embedding AIMPs within reach), BFGS updates
+  Step                      rational function, restricted to a trust radius (first 0.3 bohr)
+  Convergence               gradient max 1e-6 and RMS 1e-6 Eh/bohr, step max 1e-5 and RMS 1e-5 bohr, energy change 1e-10 Eh
+  Steps at most             100
+  Trajectory                /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_water/water.opt.xyz
+  SCF, Time                 each geometry's Fock builds and wall time, its SCF and gradient (the first: its SCF the stage before, the time its gradient's)
+
+  Geom         Energy (Eh)      Change   Max grad   RMS grad   Max step   RMS step    Trust   SCF  Time (s)
+     1      -76.0174888649               9.02e-2    4.21e-2    6.70e-2    3.56e-2     0.300    16       0.0
+     2      -76.0262734372   -8.78e-3    2.83e-2    1.24e-2    3.98e-2    1.63e-2     0.300    16       0.0
+     3      -76.0270154163   -7.42e-4    4.29e-3    2.59e-3    9.40e-3    4.45e-3     0.300    15       0.0
+     4      -76.0270534292   -3.80e-5    2.98e-4    1.34e-4    3.74e-4    1.54e-4     0.300    13       0.0
+     5      -76.0270535126   -8.34e-8    1.29e-5    5.42e-6    2.35e-5    1.14e-5     0.300    12       0.0
+     6      -76.0270535128  -2.01e-10    6.39e-8*   3.03e-8*   2.37e-7*   1.23e-7*    0.300    10       0.0
+
+  Converged                 at geometry 6 (the gradient below 1/3 of its thresholds and the step within its; the energy change not)
+  Final energy              -76.0270535128 Eh
+
+Optimized geometry (bohr)
+-------------------------
+    O1           0.0085846854     0.1042923427     0.1926914322
+    H1          -0.0015902455     1.5586734187    -0.8476967647
+    H2           0.1930055601    -1.2629657614    -0.9449946675
+
+Gradient at the optimized geometry
+----------------------------------
+
+  Centre               x (Eh/bohr)                 y                 z
+      0  O1          0.0000000005      0.0000000003     -0.0000000067
+      1  H1          0.0000000041     -0.0000000639      0.0000000011
+      2  H2         -0.0000000047      0.0000000636      0.0000000055
+
+  Largest element           6.389e-8 Eh/bohr
+  RMS                       3.027e-8 Eh/bohr
+
+  Orbital file              /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_water/water.scf.h5
+  Heap, 2. Optimize         130.8 MiB at most (planned 130.7 MiB), 66.7 MiB held after it (measured)
+
+Timing
+------
+  seconds                                      calls      time
+  Setup                                            1     0.015
+    Input and core AIMP setup                      1    0.0058
+    Shell pairs                                    1    0.0001
+    Workspace                                      1    0.0000
+    Overlap integrals                              1    0.0004
+      oneint::overlap                              1    0.0003
+    Kinetic energy integrals                       1    0.0002
+      oneint::kinetic                              1    0.0002
+    Nuclear attraction integrals                   1    0.0005
+      oneint::point_charge                         1    0.0005
+    Stored ERIs                                    1    0.0076
+      eri::in_memory::rows                         1    0.0075
+  SCF                                              1     0.030
+    Model Fock guess                               1     0.019
+      oneint::projection_overlap                   1    0.0001
+    SCF iterations                                 1    0.0090
+      SCF history update                          16    0.0001
+      SCF step                                    15    0.0007
+    Orbital file                                   1    0.0011
+  Optimize                                         1     0.108
+    ERI data (Direct)                              6    0.0021
+    Gradient: nuclear repulsion                    6    0.0000
+    Gradient: kinetic energy                       6    0.0006
+      oneint::contract_kinetic_gradient            6    0.0006
+        oneint::allreduce                          6    0.0000
+    Gradient: nuclear attraction                   6    0.0021
+      oneint::contract_point_charge_gradient       6    0.0021
+        oneint::allreduce                          6    0.0000
+    Gradient: overlap (Pulay)                      6    0.0003
+      oneint::contract_overlap_gradient            6    0.0003
+        oneint::allreduce                          6    0.0000
+    Gradient: two-electron                         6     0.056
+    Input and core AIMP setup                      5    0.0014
+    Shell pairs                                    5    0.0001
+    Workspace                                      5     0.011
+    Overlap integrals                              5    0.0002
+      oneint::overlap                              5    0.0002
+    Kinetic energy integrals                       5    0.0002
+      oneint::kinetic                              5    0.0002
+    Nuclear attraction integrals                   5    0.0003
+      oneint::point_charge                         5    0.0003
+    Stored ERIs                                    5     0.013
+      eri::in_memory::rows                         5     0.013
+    Overlap with restart basis                     5    0.0004
+      oneint::projection_overlap                   5    0.0004
+    SCF iterations                                 5     0.011
+      SCF history update                          66    0.0004
+      SCF step                                    61    0.0022
+    Orbital file                                   1    0.0009
+  Wall time (rank 0): 0.2 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)          145.5 MiB
+  Peak Rust heap                       130.8 MiB
+  Other (C++ solver, libraries)         14.7 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    66.7 MiB    66.7 MiB
+                            held after                66.7 MiB
+  1. SCF                          peak    67.0 MiB    67.0 MiB
+                            held after                66.7 MiB
+  2. Optimize                     peak   130.7 MiB   130.8 MiB
+                            held after                66.7 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+    [4] B.O. Roos, R. Lindh, P.-A. Malmqvist, V. Veryazov, P.-O. Widmark. J. Phys. Chem. A 108 (2004) 2851-2858. doi:10.1021/jp031064+
+    [5] P.-O. Widmark, P.-A. Malmqvist, B.O. Roos. Theor. Chim. Acta 77 (1990) 291-306. doi:10.1007/bf01120130
+  Integrals
+    [6] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [7] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [8] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  SCF
+    [9] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [10] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [11] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [12] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [13] K. N. Kudin, G. E. Scuseria, E. Cancès, "A black-box self-consistent field convergence algorithm: One step closer", J. Chem. Phys. 116, 8255-8261 (2002). doi:10.1063/1.1470195
+    [14] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [15] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [16] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [17] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+  Population analysis
+    [18] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [19] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [20] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Geometry optimization
+    [21] A. Banerjee, N. Adams, J. Simons, R. Shepard, "Search for stationary points on surfaces", J. Phys. Chem. 89, 52-57 (1985). doi:10.1021/j100247a015
+    [22] E. Besalú, J. M. Bofill, "On the automatic restricted-step rational-function-optimization method", Theor. Chem. Acc. 100, 265-274 (1998). doi:10.1007/s002140050387
+    [23] R. Lindh, A. Bernhardsson, G. Karlström, P.-Å. Malmqvist, "On the use of a Hessian model function in molecular geometry optimizations", Chem. Phys. Lett. 241, 423-428 (1995). doi:10.1016/0009-2614(95)00646-L
+    [24] A. Blondel, M. Karplus, "New formulation for derivatives of torsion angles and improper torsion angles in molecular mechanics: Elimination of singularities", J. Comput. Chem. 17, 1132-1141 (1996). doi:10.1002/(SICI)1096-987X(19960715)17:9<1132::AID-JCC5>3.0.CO;2-T
+    [25] C. G. Broyden, "The convergence of a class of double-rank minimization algorithms 1. General considerations", IMA J. Appl. Math. 6, 76-90 (1970). doi:10.1093/imamat/6.1.76
+    [26] R. Fletcher, "A new approach to variable metric algorithms", Comput. J. 13, 317-322 (1970). doi:10.1093/comjnl/13.3.317
+    [27] D. Goldfarb, "A family of variable-metric methods derived by variational means", Math. Comp. 24, 23-26 (1970). doi:10.1090/S0025-5718-1970-0258249-6
+    [28] D. F. Shanno, "Conditioning of quasi-Newton methods for function minimization", Math. Comp. 24, 647-656 (1970). doi:10.1090/S0025-5718-1970-0274029-X
+  Integral derivatives
+    [29] T. Helgaker, P. R. Taylor, "On the evaluation of derivatives of Gaussian integrals", Theor. Chim. Acta 83, 177-183 (1992). doi:10.1007/BF01132826
+  Nuclear gradients
+    [30] P. Pulay, "Ab initio calculation of force constants and equilibrium geometries in polyatomic molecules. I. Theory", Mol. Phys. 17, 197-204 (1969). doi:10.1080/00268976900100941
+  BibTeX                    /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_water/water.bib

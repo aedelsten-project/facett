@@ -1,0 +1,29 @@
+* O 3P fine structure: SO-RASSI with AMFI over a triplet and a singlet SA-CASSCF(4,3), X2C, point nucleus.
+&GATEWAY
+  Coord
+  1
+  bohr
+  O 0.0 0.0 0.0
+  Basis = ANO-RCC-VTZP
+  Group = NoSym
+  RX2C
+  AMFI
+&SEWARD
+&SCF
+&RASSCF
+  Spin = 3
+  nActEl = 4 0 0
+  Inactive = 2
+  Ras2 = 3
+  CIRoot = 3 3 1
+>> COPY $Project.JobIph JOB001
+&RASSCF
+  Spin = 1
+  nActEl = 4 0 0
+  Inactive = 2
+  Ras2 = 3
+  CIRoot = 6 6 1
+>> COPY $Project.JobIph JOB002
+&RASSI
+  Nr of JobIph = 2 3 6; 1 2 3; 1 2 3 4 5 6
+  SpinOrbit

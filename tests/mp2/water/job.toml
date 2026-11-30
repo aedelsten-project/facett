@@ -1,0 +1,12 @@
+# RMP2 of water/cc-pVDZ (C2v), all electrons. With the oxygen 1s frozen and the two highest virtuals deleted, a
+# separate run from the SCF's file: `facett mp2 -f water.inp --symmetry auto --from water.scf.h5 --frozen 1 --deleted 2`.
+[system]
+system = "water.inp"
+symmetry = "auto"
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "mp2"

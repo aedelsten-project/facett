@@ -1,0 +1,24 @@
+/target
+/xtask/target
+/src/cpp_stuff/build/
+/lib
+
+# Run output (final orbital files, raw restarts, captured logs) -- never source.
+*.scf.h5
+*.restart.h5
+/tests/**/stdout*
+/tests/**/stderr*
+*.bib
+/tests_performance/*/m2/**/*.h5
+/tests_performance/*/m4pro/**/*.h5
+
+# Basis files copied into run directories; the tests' own are in tests/basis/.
+/tests/**/cc-pVDZ
+/tests/**/3-21G
+!/tests/basis/*
+/tests_performance/**/cc-pVDZ
+/target-*/
+
+# Editor and Finder leftovers.
+.DS_Store
+*.sw?

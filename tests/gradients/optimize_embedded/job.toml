@@ -1,0 +1,22 @@
+# RKS (PBE) of water/cc-pVDZ among three point charges optimized from a distorted geometry with the oxygen and the first
+# hydrogen's z frozen (point charges alone do not hold a molecule in place), converged tightly; against PySCF's energy
+# and gradient minimized by scipy (tests/gradients/README.md).
+[system]
+system = "water.inp"
+multipoles = "charges.xfield"
+schwarz-threshold = 1e-14
+overlap-threshold = 1e-16
+
+[[stage]]
+method = "scf"
+xc = "pbe"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "optimize"
+frozen = "0, 1z"
+max-gradient = 1e-6
+rms-gradient = 1e-6
+max-step = 1e-5
+rms-step = 1e-5
+energy-change = 1e-10

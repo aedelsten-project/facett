@@ -1,0 +1,340 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     formaldehyde.inp
+  Basis functions           22
+  Contraction               general
+  Job                       2 stages: SCF, then CASSCF
+  Method                    Hartree-Fock, restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-10 (largest error element), at most 128 iterations
+  Electrons                 16
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Environment               external multipoles, polarizable sites
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Start guess               model Fockian
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett_formaldehyde_81861
+  Potential file            2h2o.pot: 6 sites, multipoles to order 2, dipole-dipole polarizabilities, exclusions in 2 groups
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.3 KiB
+  shell pairs               3.3 KiB
+  workspace                 64.0 MiB
+  external multipoles       1.5 KiB
+  polarizable sites         624 B
+  polarization              576 B
+  Total                     64.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              1.8 MiB
+  Other                               225.1 KiB  the rest of the heap, measured (the polarization's buffers included)
+  Planned                             66.0 MiB (persistent)
+  Left while it runs                  1.94 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 258.5 KiB (SCF's least, estimated)
+  Heap, Setup               66.0 MiB at most (planned 66.0 MiB), 66.0 MiB held after it (measured)
+
+Stage 1 of 2: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+  Environment               self-consistent once the density changes by at most 1.0e-9 between accepted iterations
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            66.1 MiB (measured: what the process holds before this plan)
+  Solver history                      201.8 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             201.8 KiB (persistent)
+  Left while it runs                  1.94 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              49.3 KiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 1.8 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1       -112.9874401389                  6.728e-2    3.429e-1  start                                0.00
+     2       -113.1672307131    -1.7979e-1    4.165e-2    2.937e-1  ADIIS                                0.00
+     3       -113.2063533574    -3.9123e-2    3.159e-2    2.016e-1  ADIIS                                0.00
+     4       -113.2449335294    -3.8580e-2    7.426e-3    5.157e-2  ADIIS                                0.00
+     5       -113.2468731016    -1.9396e-3    3.045e-3    1.861e-2  ADIIS+DIIS (52%)                     0.00
+     6       -113.2472306261    -3.5752e-4    3.927e-4    3.392e-3  ADIIS+DIIS (19%)                     0.00
+     7       -113.2472344039    -3.7778e-6    3.265e-4    2.035e-3  quasi-Newton (0)                     0.00
+     8       -113.2472385189    -4.1150e-6    3.137e-5    2.157e-4  quasi-Newton (1)                     0.00
+     9       -113.2472386626    -1.4372e-7    1.322e-5    1.554e-4  quasi-Newton (2)                     0.00
+    10       -113.2472387099    -4.7356e-8    2.138e-6    1.222e-5  quasi-Newton (3)                     0.00
+    11       -113.2472387105   -5.6241e-10    7.843e-7    4.906e-6  quasi-Newton (4)                     0.00
+    12       -113.2472387106   -1.0868e-10    1.800e-7    1.997e-6  quasi-Newton (5)                     0.00
+    13       -113.2472387106   -7.2333e-12    1.104e-7    1.271e-6  quasi-Newton (6)                     0.00
+    14       -113.2472387106   -5.0449e-12    4.932e-8    4.241e-7  quasi-Newton (7)                     0.00
+    15       -113.2472387106   -3.4106e-13    1.940e-8    1.444e-7  quasi-Newton (8)                     0.00
+    16       -113.2472387106   -1.4211e-14    2.853e-9    1.628e-8  quasi-Newton (8)                     0.00
+    17       -113.2472387106   -1.2790e-13   5.398e-10    3.954e-9  quasi-Newton (8)                     0.00
+    18       -113.2472387106    8.5265e-14   1.080e-10   7.293e-10  quasi-Newton (8)                     0.00
+    19       -113.2472387106   -1.4211e-14   3.014e-11   1.749e-10  quasi-Newton (8)                     0.00
+    20       -113.2472387106   -2.8422e-14   1.199e-11   7.802e-11  quasi-Newton (8)                     0.00
+Converged to energy -113.2472387106
+
+Result
+------
+  Final energy              -113.2472387106 Eh
+  Converged                 yes
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  C1                 O1                 H1                 H2
+  ---------------    ---------------    ---------------    ---------------
+   1s      1.9868     1s      1.9866     1s      0.4714     1s      0.4829
+   2s      0.4263     2s      0.4299     2s      0.2595     2s      0.3379
+   3s      0.8527     3s      1.5247    ---------------    ---------------
+   2p      1.5206     2p      2.0746    Sum      0.7308    Sum      0.8208
+   3p      1.0945     3p      2.5518    Charge   0.2692    Charge   0.1792
+  ---------------    ---------------
+  Sum      5.8808    Sum      8.5676
+  Charge   0.1192    Charge  -0.5676
+
+  Centre      Charge   Valence
+  ----------------------------
+  C1          0.1192    3.5178
+  O1         -0.5676    2.0297
+  H1          0.2692    0.9578
+  H2          0.1792    0.9491
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  C1-O1       1.8046    C1-H1       0.8396    C1-H2       0.8696    O1-H1       0.0316
+
+  O1-H2       0.0348    H1-H2       0.0110
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-formaldehyde_pe_casscf-81856/formaldehyde.scf.h5
+  Heap, 1. SCF              66.3 MiB at most (planned 66.3 MiB), 66.0 MiB held after it (measured)
+
+Stage 2 of 2: CASSCF
+--------------------
+
+CASSCF
+------
+  Orbitals                  the SCF of this run (SCF energy -113.2472387106)
+  Orbital spaces            6 inactive, 4 active, 12 secondary (CAS around the Fermi level)
+  Active orbitals           7 8 9 10 (in the file's numbering)
+  By occupation             7 (2.000000, -0.539062), 8 (2.000000, -0.444013), 9 (0.000000, 0.138864), 10 (0.000000, 0.284589) (occupation, energy)
+  Nearest left out          inactive 6 (2.000000, -0.649440), secondary 11 (0.000000, 0.384276)
+  Active space              CAS(4,4), 2S+1 = 1, M_s = 0
+  Environment               polarizable embedding (induced dipoles), state-averaged (the states' weighted average density), self-consistent in the macro-iterations once the density changes by less than 1.0e-7
+
+Memory plan: CASSCF stage (per rank)
+------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            66.2 MiB (measured: what the process holds before this plan)
+  Orbital step                        156.2 KiB  gradient, perturbative model, quasi-Newton, rotation, at most
+  CI solver                           13.0 KiB  Davidson 8 vectors per root
+  CI passes                           1.7 KiB  4 vectors per pass
+  Planned                             171.0 KiB (persistent)
+  Left while it runs                  1.94 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Active-space solver       CI (CSFs), dimension 20, 1 root(s)
+  Rotations                 144 (frozen orbitals, rotations within a space and between labels excluded)
+  iter                   E           dE      max|g|    max step  solver       CI  step   QN   time (s)            E_env        |dD|
+     1     -113.2776631876            -    6.784e-2    4.728e-1      0    1.0e-7    PT    0       0.00    -0.0086900260     4.202e0
+     2     -113.2911126262    -1.345e-2    2.943e-2    2.983e-1      3    1.0e-3    QN    1       0.00    -0.0088807642    7.793e-2
+     3     -113.2967179957    -5.605e-3    2.486e-2     1.520e0      2    1.0e-3    QN    2       0.00    -0.0089471066    4.755e-2
+     4     -113.3002073297    -3.489e-3    2.955e-2    2.063e-1      3    1.0e-3    QN    1       0.00    -0.0089813455    5.091e-2
+     5     -113.3057316598    -5.524e-3    3.758e-2    2.338e-1      2    1.0e-3    QN    2       0.00    -0.0089179422    4.678e-2
+     6     -113.3064987723    -7.671e-4    3.378e-2    1.170e-1      2    1.0e-3    QN    3       0.00    -0.0087663729    6.616e-2
+     7     -113.3086806173    -2.182e-3    6.360e-3    5.302e-2      1    8.8e-4    QN    4       0.00    -0.0088066662    2.859e-2
+     8     -113.3092793268    -5.987e-4    4.085e-3    4.946e-1      1    1.0e-3    QN    5       0.00    -0.0088088472    1.176e-2
+     9     -113.3126559868    -3.377e-3    6.436e-2    6.629e-2      2    7.7e-4    QN    6       0.00    -0.0087340717    1.099e-1
+    10     -113.3167858242    -4.130e-3    3.143e-2     1.063e0      2    1.0e-3    QN    7       0.00    -0.0088032955    3.354e-2
+    11     -113.3205764123    -3.791e-3    3.879e-2    1.404e-1      2    1.0e-3    QN    1       0.00    -0.0089207381    9.918e-2
+    12     -113.3223822291    -1.806e-3    1.562e-2    2.814e-2      2    1.0e-3    QN    2       0.00    -0.0089104635    5.149e-2
+    13     -113.3226374882    -2.553e-4    6.457e-3    1.955e-2      2    1.0e-3    QN    3       0.00    -0.0089144260    3.307e-2
+    14     -113.3226851442    -4.766e-5    2.380e-3    4.741e-3      1    5.1e-4    QN    4       0.00    -0.0089094908    2.409e-2
+    15     -113.3226908344    -5.690e-6    6.109e-4    1.931e-3      1    2.2e-4    QN    5       0.00    -0.0089046532    6.641e-3
+    16     -113.3226918749    -1.040e-6    2.713e-4    6.506e-4      2    7.5e-5    QN    6       0.00    -0.0089025899    2.348e-3
+    17     -113.3226919912    -1.163e-7    1.510e-4    2.355e-4      2    3.2e-5    QN    7       0.00    -0.0089020805    6.100e-4
+    18     -113.3226920087    -1.755e-8    5.549e-5    6.041e-5      2    1.1e-5    QN    8       0.00    -0.0089019587    3.458e-4
+    19     -113.3226920110    -2.290e-9    1.808e-5    3.116e-5      1    4.2e-6    QN    8       0.00    -0.0089018716    1.427e-4
+    20     -113.3226920114   -4.027e-10    4.698e-6    1.509e-5      1    1.5e-6    QN    8       0.00    -0.0089018427    5.947e-5
+    21     -113.3226920115   -6.035e-11    2.257e-6    5.879e-6      2    6.3e-7    QN    8       0.00    -0.0089018347    2.251e-5
+    22     -113.3226920115   -8.683e-12    7.132e-7    2.495e-6      1    2.5e-7    QN    8       0.00    -0.0089018340    7.630e-6
+    23     -113.3226920115   -1.933e-12    4.238e-7    1.651e-6      1    1.0e-7    QN    8       0.00    -0.0089018344    2.953e-6
+    24     -113.3226920115   -7.248e-13    3.032e-7    1.398e-6      1    1.0e-7    QN    8       0.00    -0.0089018355    1.432e-6
+    25     -113.3226920115   -2.700e-13    2.037e-7    7.110e-7      0    1.0e-7    QN    8       0.00    -0.0089018356    1.090e-6
+    26     -113.3226920115   -1.421e-13    1.191e-7    2.130e-7      0    1.0e-7    QN    8       0.00    -0.0089018358    7.954e-7
+    27     -113.3226920115   +4.263e-14    4.709e-8    1.449e-7      0    1.0e-7    QN    8       0.00    -0.0089018359    4.345e-7
+    28     -113.3226920115   -1.990e-13    3.705e-8    1.905e-7      0    1.0e-7    QN    8       0.00    -0.0089018359    1.909e-7
+    29     -113.3226920115   +1.847e-13    3.294e-8    1.590e-7      0    1.0e-7    QN    8       0.00    -0.0089018358    1.430e-7
+    30     -113.3226920115   -1.279e-13    1.731e-8    5.978e-8      0    1.0e-7    QN    8       0.00    -0.0089018358    1.073e-7
+    31     -113.3226920115   +1.137e-13    5.245e-9    8.740e-9      0    1.0e-7    QN    8       0.00    -0.0089018359    5.176e-8
+    32     -113.3226920115   +1.421e-14    1.508e-9    1.437e-9      0    1.0e-7    QN    8       0.00    -0.0089018359    1.497e-8
+
+CASSCF result
+-------------
+  Converged                 yes, after 32 macro-iterations (largest gradient element 1.508e-9)
+  Energy                    -113.3226920115 Eh
+  E_env                     -0.0089018361 Eh (the environment's energy of the averaged density, included above and in each state's)
+  Natural occupations       1.9799 1.9264 0.0736 0.0201 (averaged density; the active orbitals below are these, in this order)
+
+State 1
+-------
+  Energy                    -113.3226920115 Eh
+  <S^2>                     0.000000
+  Natural occupations       1.9799 1.9264 0.0736 0.0201
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 4, as above)
+  Occupation   Coefficient      Weight
+  2200            0.976518    0.953587
+  2020           -0.175138    0.030673
+  udud           -0.078465    0.006157
+  uudd            0.069643    0.004850
+  0202           -0.062886    0.003955
+
+  Occupation strings: 2 doubly occupied, 0 empty, u/d an open shell coupled up/down (genealogical, in orbital order).
+
+State 1 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  C1                 O1                 H1                 H2
+  ---------------    ---------------    ---------------    ---------------
+   1s      1.9866     1s      1.9866     1s      0.4706     1s      0.4819
+   2s      0.4229     2s      0.4330     2s      0.2688     2s      0.3476
+   3s      0.8562     3s      1.5258    ---------------    ---------------
+   2p      1.5624     2p      2.0938    Sum      0.7394    Sum      0.8295
+   3p      1.1095     3p      2.4543    Charge   0.2606    Charge   0.1705
+  ---------------    ---------------
+  Sum      5.9376    Sum      8.4935
+  Charge   0.0624    Charge  -0.4935
+
+  Centre      Charge   Valence
+  ----------------------------
+  C1          0.0624    3.3899
+  O1         -0.4935    1.8543
+  H1          0.2606    0.9588
+  H2          0.1705    0.9505
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  C1-O1       1.6615    C1-H1       0.8489    C1-H2       0.8784    O1-H1       0.0295
+
+  O1-H2       0.0320
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-formaldehyde_pe_casscf-81856/formaldehyde.casscf.h5
+  Heap, 2. CASSCF           66.4 MiB at most (planned 66.3 MiB), 66.1 MiB held after it (measured)
+
+Timing
+------
+  seconds                                     calls      time
+  Setup                                           1    0.0063
+    Input and core AIMP setup                     1    0.0012
+    Shell pairs                                   1    0.0000
+    Workspace                                     1    0.0000
+    Overlap integrals                             1    0.0001
+      oneint::overlap                             1    0.0001
+    Kinetic energy integrals                      1    0.0000
+      oneint::kinetic                             1    0.0000
+    Nuclear attraction integrals                  1    0.0001
+      oneint::point_charge                        1    0.0001
+    Point charges / multipoles                    1    0.0002
+      oneint::external_multipole                  1    0.0002
+    Stored ERIs                                   1    0.0019
+      eri::in_memory::rows                        1    0.0019
+  SCF                                             1     0.045
+    Model Fock guess                              1     0.019
+      oneint::projection_overlap                  1    0.0001
+    SCF iterations                                1     0.023
+      oneint::electric_field                     40     0.014
+      SCF history update                         20    0.0002
+      SCF step                                   19    0.0008
+    Orbital file                                  1    0.0015
+  CASSCF                                          1     0.038
+    Active-space integrals                       33    0.0068
+      Active-space J/K and transformation        33    0.0067
+    CI (Davidson)                                33    0.0012
+    oneint::electric_field                       66     0.021
+    Active Fock matrix (J/K of D_A)              32    0.0031
+    Orbital gradient                             32    0.0002
+    Orbital step                                 32    0.0010
+      Perturbative super-CI model                32    0.0009
+      Quasi-Newton (L-BFGS)                      32    0.0001
+    Orbital rotation and orthonormalization      31    0.0019
+    Orbital file                                  1    0.0017
+  Wall time (rank 0): 0.1 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           17.0 MiB
+  Peak Rust heap                        66.4 MiB
+  Other (C++ solver, libraries)              0 B
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    66.0 MiB    66.0 MiB
+                            held after                66.0 MiB
+  1. SCF                          peak    66.3 MiB    66.3 MiB
+                            held after                66.0 MiB
+  2. CASSCF                       peak    66.3 MiB    66.4 MiB
+                            held after                66.1 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] J.S. Binkley, J.A. Pople, W.J. Hehre. J. Am. Chem. Soc. 102 (1980) 939-947. doi:10.1021/ja00523a008
+    [4] B.O. Roos, R. Lindh, P.-A. Malmqvist, V. Veryazov, P.-O. Widmark. J. Phys. Chem. A 108 (2004) 2851-2858. doi:10.1021/jp031064+
+    [5] P.-O. Widmark, P.-A. Malmqvist, B.O. Roos. Theor. Chim. Acta 77 (1990) 291-306. doi:10.1007/bf01120130
+  Integrals
+    [6] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [7] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  Polarizable embedding
+    [8] J. M. Olsen, K. Aidas, J. Kongsted, "Excited states in solution through polarizable embedding", J. Chem. Theory Comput. 6, 3721-3734 (2010). doi:10.1021/ct1003803
+  SCF
+    [9] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [10] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [11] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [12] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [13] X. Hu, W. Yang, "Accelerating self-consistent field convergence with the augmented Roothaan-Hall energy function", J. Chem. Phys. 132, 054109 (2010). doi:10.1063/1.3304922
+    [14] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [15] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [16] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [17] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+        also for: CASSCF
+  Population analysis
+    [18] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [19] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [20] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Configuration interaction
+    [21] P. J. Knowles, N. C. Handy, "A new determinant-based full configuration interaction method", Chem. Phys. Lett. 111, 315-321 (1984). doi:10.1016/0009-2614(84)85513-X
+    [22] J. Olsen, B. O. Roos, P. Jørgensen, H. J. Aa. Jensen, "Determinant based configuration interaction algorithms for complete and restricted configuration interaction spaces", J. Chem. Phys. 89, 2185-2192 (1988). doi:10.1063/1.455063
+    [23] E. R. Davidson, "The iterative calculation of a few of the lowest eigenvalues and corresponding eigenvectors of large real-symmetric matrices", J. Comput. Phys. 17, 87-94 (1975). doi:10.1016/0021-9991(75)90065-0
+    [24] J. Olsen, P. Jørgensen, J. Simons, "Passing the one-billion limit in full configuration-interaction (FCI) calculations", Chem. Phys. Lett. 169, 463-472 (1990). doi:10.1016/0009-2614(90)85633-N
+  CASSCF
+    [25] B. O. Roos, P. R. Taylor, P. E. M. Siegbahn, "A complete active space SCF method (CASSCF) using a density matrix formulated super-CI approach", Chem. Phys. 48, 157-173 (1980). doi:10.1016/0301-0104(80)80045-0
+    [26] C. Kollmar, K. Sivalingam, B. Helmich-Paris, C. Angeli, F. Neese, "A perturbation-based super-CI approach for the orbital optimization of a CASSCF wave function", J. Comput. Chem. 40, 1463-1470 (2019). doi:10.1002/jcc.25801
+    [27] C. Angeli, S. Evangelisti, R. Cimiraglia, D. Maynau, "A novel perturbation-based complete active space-self-consistent-field algorithm: Application to the direct calculation of localized orbitals", J. Chem. Phys. 117, 10525-10533 (2002). doi:10.1063/1.1521434
+    [28] E. D. Hedegård, N. H. List, H. J. Aa. Jensen, J. Kongsted, "The multi-configuration self-consistent field method within a polarizable embedded framework", J. Chem. Phys. 139, 044101 (2013). doi:10.1063/1.4811835
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-formaldehyde_pe_casscf-81856/formaldehyde.bib

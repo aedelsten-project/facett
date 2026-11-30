@@ -1,0 +1,13 @@
+[package]
+name = "report"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Everything the program tells the user: rank-0 output, warnings, the timing and memory tables.
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten_mpi = { workspace = true }
+runtime = { path = "../runtime" }

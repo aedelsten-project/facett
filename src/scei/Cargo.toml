@@ -1,0 +1,19 @@
+[package]
+name = "scei"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Embedding AIMPs from an ion's SCF orbitals: the spherically averaged projection shells, the screened Coulomb fit and
+# the library entry Ädelsten reads.
+
+[dependencies]
+aedelsten = { workspace = true }
+instrumentation = { workspace = true }
+orbitals = { path = "../orbitals" }
+
+[dev-dependencies]
+aedelsten_mpi = { workspace = true }
+# The counting allocator, for the allocation tests.
+runtime = { path = "../runtime", features = ["test-support"] }

@@ -1,0 +1,178 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     LiH.inp
+  Basis functions           19
+  Contraction               general
+  Method                    NEVPT2 (single state)
+  Electrons                 4
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Reference                 the CASSCF of LiH.casscf.h5
+  ERI storage               Stored, S1 (dense), set by --eri-storage
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.4 KiB
+  shell pairs               2.3 KiB
+  workspace                 64.0 MiB
+  Total                     64.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              1023.8 KiB
+  Other                               124.1 KiB  the rest of the heap, measured
+  Planned                             65.1 MiB (persistent)
+  Left while it runs                  1.94 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 1.0 MiB (NEVPT2's least, estimated)
+  Heap, Setup               65.2 MiB at most (planned 65.1 MiB), 65.1 MiB held after it (measured)
+  Reference                 the CASSCF of LiH.casscf.h5
+  Workspace for the walk    64.0 MiB (16.5 KiB more, the half transform's row buffers for the planned batch)
+  Method                    PC- and SC-NEVPT2 (Dyall's H0)
+
+Memory plan: CASPT2/NEVPT2 stage (per rank)
+-------------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            65.2 MiB (measured: what the process holds before this plan)
+  Integral classes                    14.9 KiB  each root's in turn; the secondary pairs split over the ranks
+  Densities                           1.2 KiB  gamma1-3, F4
+  integrals: X batch and its quarters 88.9 KiB  X whole, one walk (symmetric)
+  densities: density scratch          3.3 KiB  3-RDM: 4 of 4 tu at once
+  NEVPT2: Kollmar, Dyall's H0, cases  32.0 MiB  estimate
+  Planned                             32.0 MiB (persistent + phase "NEVPT2")
+  Left while it runs                  1.91 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Half-transformed ERIs     all 3 inactive and active orbitals in one batch, one symmetric walk, 25.4 KiB (each rank its own), one walk for all roots, rotated per root; n = 19
+
+NEVPT2, root 1
+--------------
+  Heap with the classes               65.3 MiB held, 65.3 MiB at most in this stage so far (measured)
+  Reference energy          -7.9146066945
+  E2 (PC-NEVPT2)            -0.0214193825
+  E2 (SC-NEVPT2)            -0.0204789267  (per case)
+  E2 (SC-NEVPT2)            -0.0204789206  (per external indices, + and - together)
+  PC-NEVPT2 energy          -7.9360260770
+  SC-NEVPT2 energy          -7.9350856212
+  Reference weight          0.970446 (PC), 0.976431 (SC, per case)
+  Expected weight           0.97 (0.96 to 0.98): (1 + a)^(-N/2), N = 4 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  Case                 PC               SC     SC (+ and -)
+  A         -0.0000001352    -0.0000001352    -0.0000001352
+  B+        -0.0000074299    -0.0000074299    -0.0000074299
+  B-         0.0000000000     0.0000000000 
+  C         -0.0154663752    -0.0145259659    -0.0145259659
+  D         -0.0000197173    -0.0000196852    -0.0000196852
+  E+        -0.0000186034    -0.0000186019    -0.0000186019
+  E-         0.0000000000     0.0000000000 
+  F+        -0.0057627952    -0.0057627952    -0.0057627952
+  F-         0.0000000000     0.0000000000 
+  G+        -0.0000778781    -0.0000778677    -0.0000877692
+  G-        -0.0000099101    -0.0000099077 
+  H+        -0.0000565381    -0.0000565381    -0.0000565381
+  H-         0.0000000000     0.0000000000 
+  Heap, root solved         65.3 MiB held, 65.4 MiB at most in this root (measured)
+  Heap, root kept           65.3 MiB held, 65.4 MiB at most in this root (measured)
+
+NEVPT2, root 2
+--------------
+  Heap with the classes               65.3 MiB held, 65.4 MiB at most in this stage so far (measured)
+  Reference energy          -7.8592693375
+  E2 (PC-NEVPT2)            -0.0250205360
+  E2 (SC-NEVPT2)            -0.0233622408  (per case)
+  E2 (SC-NEVPT2)            -0.0233622405  (per external indices, + and - together)
+  PC-NEVPT2 energy          -7.8842898734
+  SC-NEVPT2 energy          -7.8826315783
+  Reference weight          0.958025 (PC), 0.971903 (SC, per case)
+  Expected weight           0.97 (0.96 to 0.98): (1 + a)^(-N/2), N = 4 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  Case                 PC               SC     SC (+ and -)
+  A         -0.0000000601    -0.0000000601    -0.0000000601
+  B+        -0.0000253045    -0.0000253045    -0.0000253045
+  B-         0.0000000000     0.0000000000 
+  C         -0.0122783375    -0.0106200907    -0.0106200907
+  D         -0.0000251796    -0.0000251596    -0.0000251596
+  E+        -0.0000281720    -0.0000281699    -0.0000281699
+  E-         0.0000000000     0.0000000000 
+  F+        -0.0125637654    -0.0125637654    -0.0125637654
+  F-         0.0000000000     0.0000000000 
+  G+        -0.0000275989    -0.0000275869    -0.0000440186
+  G-        -0.0000164462    -0.0000164320 
+  H+        -0.0000556716    -0.0000556716    -0.0000556716
+  H-         0.0000000000     0.0000000000 
+  Heap, root solved         65.3 MiB held, 65.4 MiB at most in this root (measured)
+  Heap, root kept           65.3 MiB held, 65.4 MiB at most in this root (measured)
+  Heap at the end           65.2 MiB held, 65.4 MiB at most in this stage so far (measured)
+  PT2 file                  /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-lih_nevpt2-81624/LiH.pt2.h5 (for an SI: pc-nevpt2, sc-nevpt2)
+  Heap, 1. NEVPT2           65.4 MiB at most (planned 97.2 MiB), 65.1 MiB held after it (measured)
+
+Timing
+------
+  seconds                                        calls      time
+  Setup                                              1     0.023
+    Input and core AIMP setup                        1     0.015
+    Shell pairs                                      1    0.0000
+    Workspace                                        1    0.0000
+    Overlap integrals                                1    0.0001
+      oneint::overlap                                1    0.0001
+    Kinetic energy integrals                         1    0.0000
+      oneint::kinetic                                1    0.0000
+    Nuclear attraction integrals                     1    0.0001
+      oneint::point_charge                           1    0.0001
+    Stored ERIs                                      1    0.0014
+      eri::in_memory::rows                           1    0.0014
+  NEVPT2                                             1     0.023
+    ERI data (Direct)                                1    0.0004
+    CASPT2 densities (3-RDM, F4)                     2    0.0000
+    CASPT2 half-transformed ERIs (direct walk)       2    0.0015
+      eri::direct::rows                              1    0.0014
+        eri::direct::quartets                      120     0.000
+      eri::direct::finish                            1    0.0000
+    CASPT2 integral classes                          2    0.0001
+    NEVPT2                                           2    0.0003
+      4-RDM intermediates (Kollmar)                  2    0.0001
+    Orbital file                                     1     0.013
+  Wall time (rank 0): 0.0 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           79.0 MiB
+  Peak Rust heap                        65.4 MiB
+  Other (C++ solver, libraries)         13.7 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    65.1 MiB    65.2 MiB
+                            held after                65.1 MiB
+  1. NEVPT2                       peak    97.2 MiB    65.4 MiB
+                            held after                65.1 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] B.P. Prascher, D.E. Woon, K.A. Peterson, T.H. Dunning, A.K. Wilson. Theor. Chem. Acc. 128 (2011) 69-82. doi:10.1007/s00214-010-0764-0
+    [4] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+  Integrals
+    [5] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [6] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [7] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  Configuration interaction
+    [8] P. J. Knowles, N. C. Handy, "A new determinant-based full configuration interaction method", Chem. Phys. Lett. 111, 315-321 (1984). doi:10.1016/0009-2614(84)85513-X
+    [9] J. Olsen, B. O. Roos, P. Jørgensen, H. J. Aa. Jensen, "Determinant based configuration interaction algorithms for complete and restricted configuration interaction spaces", J. Chem. Phys. 89, 2185-2192 (1988). doi:10.1063/1.455063
+  NEVPT2
+    [10] C. Angeli, R. Cimiraglia, S. Evangelisti, T. Leininger, J.-P. Malrieu, "Introduction of n-electron valence states for multireference perturbation theory", J. Chem. Phys. 114, 10252-10264 (2001). doi:10.1063/1.1361246
+    [11] C. Angeli, R. Cimiraglia, J.-P. Malrieu, "n-electron valence state perturbation theory: A spinless formulation and an efficient implementation of the strongly contracted and of the partially contracted variants", J. Chem. Phys. 117, 9138-9153 (2002). doi:10.1063/1.1515317
+    [12] C. Kollmar, K. Sivalingam, Y. Guo, F. Neese, "An efficient implementation of the NEVPT2 and CASPT2 methods avoiding higher-order density matrices", J. Chem. Phys. 155, 234104 (2021). doi:10.1063/5.0072129
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-lih_nevpt2-81624/LiH.bib

@@ -1,0 +1,14 @@
+# Polarizable CASSCF(4,4) of formaldehyde/3-21G in two waters' sites (Dalton's pemcscf_1).
+[system]
+system = "formaldehyde.inp"
+pe-potential = "2h2o.pot"
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "casscf"
+cas = [4, 4]
+max-orbital-gradient = 1e-8
+energy-change = 1e-12

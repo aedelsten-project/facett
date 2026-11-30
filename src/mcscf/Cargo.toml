@@ -1,0 +1,23 @@
+[package]
+name = "mcscf"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Multiconfigurational methods over the CI engines: CASCI and CASSCF.
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten = { workspace = true }
+ci = { path = "../ci" }
+integrals = { path = "../integrals" }
+orbitals = { path = "../orbitals" }
+report = { path = "../report" }
+runtime = { path = "../runtime" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }
+
+[features]
+mpi = ["ci/mpi", "runtime/mpi"]

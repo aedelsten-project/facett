@@ -1,0 +1,17 @@
+# RKS of linear ZnCl2/cc-pVDZ (Zn-Cl 3.9118 bohr, D2h) with PBE and TPSS, each from its own guess.
+[system]
+system = "zncl2.inp"
+symmetry = "d2h"
+# Integral screening tightened so the comparison with PySCF is the grid and the functionals alone.
+schwarz-threshold = 1e-14
+overlap-threshold = 1e-16
+
+[[stage]]
+method = "scf"
+xc = "pbe"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "scf"
+xc = "tpss"
+max-orbital-gradient = 2e-10

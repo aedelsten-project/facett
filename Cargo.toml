@@ -1,0 +1,111 @@
+[workspace]
+members = [
+    "src/runtime",
+    "src/report",
+    "src/orbitals",
+    "src/integrals",
+    "src/hdf5",
+    "src/xc",
+    "src/scf",
+    "src/ci",
+    "src/properties",
+    "src/mcscf",
+    "src/state_interaction",
+    "src/rspt2",
+    "src/response",
+    "src/scei",
+    "src/gradients",
+]
+# `cargo build`/`cargo test` at the root cover every crate, not only the driver.
+default-members = [
+    ".",
+    "src/runtime",
+    "src/report",
+    "src/orbitals",
+    "src/integrals",
+    "src/hdf5",
+    "src/xc",
+    "src/scf",
+    "src/ci",
+    "src/properties",
+    "src/mcscf",
+    "src/state_interaction",
+    "src/rspt2",
+    "src/response",
+    "src/scei",
+    "src/gradients",
+]
+
+# One version for every crate of the workspace; a release is tagged v<version>.
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+authors = ["Ernst D. Larsson <ernst.d.larsson@gmail.com>"]
+license = "MIT"
+
+# Ädelsten, the one place it is named: its release v0.5.0, every crate of it sharing that version, the
+# version requirement making Cargo refuse a source of another version.
+[workspace.dependencies]
+aedelsten = { git = "https://gitlab.com/aedelsten/aedelsten", tag = "v0.5.0", version = "0.5" }
+aedelsten_mpi = { git = "https://gitlab.com/aedelsten/aedelsten", tag = "v0.5.0", version = "0.5" }
+arrays = { git = "https://gitlab.com/aedelsten/aedelsten", tag = "v0.5.0", version = "0.5" }
+constants = { git = "https://gitlab.com/aedelsten/aedelsten", tag = "v0.5.0", version = "0.5" }
+instrumentation = { git = "https://gitlab.com/aedelsten/aedelsten", tag = "v0.5.0", version = "0.5" }
+
+# The driver: one binary, its command line, and the stages it runs. The methods and the shared
+# layers are the workspace members in src/<name>/, as in aedelsten itself.
+[package]
+name = "facett"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten_mpi = { workspace = true }
+aedelsten = { workspace = true }
+ci = { path = "src/ci" }
+gradients = { path = "src/gradients" }
+hdf5 = { path = "src/hdf5" }
+integrals = { path = "src/integrals" }
+mcscf = { path = "src/mcscf" }
+orbitals = { path = "src/orbitals" }
+properties = { path = "src/properties" }
+report = { path = "src/report" }
+runtime = { path = "src/runtime" }
+scf = { path = "src/scf" }
+scei = { path = "src/scei" }
+constants = { workspace = true }
+state_interaction = { path = "src/state_interaction" }
+rspt2 = { path = "src/rspt2" }
+response = { path = "src/response" }
+xc = { path = "src/xc" }
+
+[features]
+default = []
+# MPI through aedelsten_mpi, the one MPI layer of the program and the library: this
+# program's session and communicators (runtime/mpi) and the library's parallel integral
+# loops (aedelsten/mpi). Requires an mpicc-compatible compiler wrapper on PATH (or MPICC)
+# at build time; off by default, pure Rust otherwise.
+mpi = ["runtime/mpi", "ci/mpi", "mcscf/mpi", "state_interaction/mpi", "rspt2/mpi", "response/mpi", "gradients/mpi", "aedelsten/mpi"]
+# Passthrough to aedelsten's own unchecked-arrays feature (disables its array/matrix
+# bounds checking) -- Cargo has no way to enable a dependency's feature only under
+# one profile (features and profiles are independent axes in Cargo's own model), so
+# there's no such thing as this switching on by itself under --release. Use the
+# `release-fast` alias in .cargo/config.toml (`cargo release-fast`) for a build that
+# always pairs the two; plain `cargo build --release` alone does not enable this.
+unchecked-arrays = ["aedelsten/unchecked-arrays"]
+# The fine spans (instrumentation/profile, through aedelsten/profile), shown in the timing tree: the library's per
+# shell-quartet class and J/K digest, this program's CI sigma parts, CASPT2's H0 application and NEVPT2 per case.
+# Costs two clock reads per span; off by default. Also the CI's (ci/profile): a timed barrier before every exchange of
+# CI vectors, to tell the waiting from the transfer.
+profile = ["aedelsten/profile", "ci/profile"]
+# BLAS/LAPACK selection, forwarded to aedelsten (whose own build.rs links it). With none of these
+# the default is Accelerate on macOS and the system BLAS on Linux. Choose at most one.
+#   openblas:    OpenBLAS, from $OPENBLASROOT or pkg-config
+#   mkl:         Intel MKL (mkl_rt), from $MKLROOT
+#   system-blas: (Linux) the pkg-config `openblas`/`blas` package; same as the Linux default
+openblas = ["aedelsten/openblas"]
+mkl = ["aedelsten/mkl"]
+system-blas = ["aedelsten/system-blas"]

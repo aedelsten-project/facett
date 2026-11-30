@@ -1,0 +1,14 @@
+[package]
+name = "integrals"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# The integrals as the methods see them: one-electron matrices, stored or direct ERIs, screening,
+# the storage choice from the memory budget.
+
+[dependencies]
+aedelsten = { workspace = true }
+instrumentation = { workspace = true }
+report = { path = "../report" }

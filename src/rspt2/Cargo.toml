@@ -1,0 +1,26 @@
+[package]
+name = "rspt2"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Second-order Rayleigh-Schrödinger perturbation theory: CASPT2 and PC/SC-NEVPT2 on a CASCI or
+# CASSCF reference, seen only through its densities.
+
+[dependencies]
+instrumentation = { workspace = true }
+orbitals = { path = "../orbitals" }
+aedelsten = { workspace = true }
+integrals = { path = "../integrals" }
+ci = { path = "../ci" }
+mcscf = { path = "../mcscf" }
+report = { path = "../report" }
+runtime = { path = "../runtime" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }
+ci = { path = "../ci", features = ["test-support"] }
+
+[features]
+mpi = ["ci/mpi", "runtime/mpi"]

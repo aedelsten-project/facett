@@ -1,0 +1,30 @@
+[package]
+name = "response"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Linear response of SCF and CASSCF references: the paired E2 products, the subspace solvers, excitation energies,
+# transition moments and response functions.
+
+[dependencies]
+ci = { path = "../ci" }
+instrumentation = { workspace = true }
+aedelsten = { workspace = true }
+integrals = { path = "../integrals" }
+mcscf = { path = "../mcscf" }
+orbitals = { path = "../orbitals" }
+report = { path = "../report" }
+properties = { path = "../properties" }
+runtime = { path = "../runtime" }
+xc = { path = "../xc" }
+
+[features]
+mpi = ["ci/mpi", "mcscf/mpi", "runtime/mpi"]
+
+[dev-dependencies]
+constants = { workspace = true }
+ci = { path = "../ci", features = ["test-support"] }
+runtime = { path = "../runtime", features = ["test-support"] }
+scf = { path = "../scf" }

@@ -1,0 +1,38 @@
+# NEVPT2 energies in the state interaction: LiH at 6 bohr. The singlets (SA-2 CASSCF(2,2)) with QD-NEVPT2, the
+# triplet with SS-NEVPT2, then the state interaction with the SC-NEVPT2 energies: the singlets enter as their QD-SC
+# states (HEFF), the triplet with its SS-SC energy (EJOB). The SI's singlet energies are the QD-SC-NEVPT2 eigenvalues
+# above it, its triplet energy the SS-SC-NEVPT2 one.
+[system]
+system = "LiH.inp"
+eri-storage = "stored"
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "casscf"
+cas = [2, 2]
+roots = 2
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+
+[[stage]]
+method = "nevpt2"
+residual = 1e-10
+multistate = "ms"
+
+[[stage]]
+method = "casscf"
+cas = [2, 2]
+multiplicity = 3
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+
+[[stage]]
+method = "nevpt2"
+residual = 1e-10
+
+[[stage]]
+method = "si"
+energies = "sc-nevpt2"

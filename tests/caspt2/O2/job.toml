@@ -1,0 +1,20 @@
+[system]
+system = "O2.inp"
+eri-storage = "stored"
+
+# Closed-shell RHF orbitals as the CASSCF's start: ordered by orbital energy, so cas = [8, 6] picks the 2p valence
+# orbitals. (A triplet UHF's natural orbitals do not give that space: README.md, "O2: the starting orbitals".)
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "casscf"
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+cas = [8, 6]
+multiplicity = 3
+
+[[stage]]
+method = "caspt2"
+residual = 1e-10

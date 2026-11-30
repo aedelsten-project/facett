@@ -1,0 +1,25 @@
+[package]
+name = "gradients"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Nuclear gradients of SCF references in the embedding, and the stages built on them: which coordinates move, the
+# gradient's assembly, geometry optimization.
+
+[dependencies]
+aedelsten = { workspace = true }
+instrumentation = { workspace = true }
+mcscf = { path = "../mcscf" }
+orbitals = { path = "../orbitals" }
+report = { path = "../report" }
+xc = { path = "../xc" }
+
+[features]
+mpi = ["mcscf/mpi", "aedelsten/mpi"]
+
+[dev-dependencies]
+integrals = { path = "../integrals" }
+runtime = { path = "../runtime", features = ["test-support"] }
+scf = { path = "../scf" }

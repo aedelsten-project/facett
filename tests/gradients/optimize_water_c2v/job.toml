@@ -1,0 +1,19 @@
+# RHF of water/cc-pVDZ optimized under C2v from a symmetric, distorted geometry: only the totally symmetric
+# displacements are searched; the same minimum as optimize_water's (tests/gradients/README.md).
+[system]
+system = "water.inp"
+symmetry = "c2v"
+schwarz-threshold = 1e-14
+overlap-threshold = 1e-16
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "optimize"
+max-gradient = 1e-6
+rms-gradient = 1e-6
+max-step = 1e-5
+rms-step = 1e-5
+energy-change = 1e-10

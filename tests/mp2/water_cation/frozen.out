@@ -1,0 +1,161 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     water.inp
+  Basis functions           24
+  Contraction               general
+  Method                    MP2
+  Electrons                 9
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C2v, the molecule's group (--symmetry auto)
+  Reference                 water.scf.h5, natural orbitals of an unrestricted SCF (SCF energy -75.6318742079)
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+
+Point group
+-----------
+  Group                     C2v (Abelian)
+  Basis functions per irrep A1 11, A2 2, B1 7, B2 4
+  Standard x                0,-1,0
+  Standard y                1,0,0
+  Standard z (principal)    0,0,1
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.9 KiB
+  shell pairs               4.4 KiB
+  workspace                 64.0 MiB
+  symmetry                  8.8 KiB
+  Total                     64.0 MiB
+
+Symmetrization of the one-electron integrals
+--------------------------------------------
+  Output                                        Cleaning    max change     removed
+  --------------------------------------------------------------------------------
+  overlap                                       strict       7.435e-17   3.543e-17
+  kinetic                                       strict        2.54e-16   1.438e-17
+  nuclear_attraction                            strict       6.645e-16   2.588e-17
+
+  removed: norm of what the cleaning took out, relative to the matrix's. Strict outputs show rounding;
+  averaged ones how far the environment is from the group's symmetry.
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              2.5 MiB
+  Other                               146.6 KiB  the rest of the heap, measured
+  Planned                             66.7 MiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 4.2 KiB (MP2's least, estimated)
+  Heap, Setup               66.8 MiB at most (planned 66.7 MiB), 66.7 MiB held after it (measured)
+  Reference                 water.scf.h5, natural orbitals of an unrestricted SCF (SCF energy -75.6318742079)
+  Workspace for the walk    64.1 MiB (124.9 KiB more, the half transform's row buffers for the planned batch)
+  Frozen                    1 orbital(s): 0 marked in the file, 1 by the stage (orbitals 1)
+  Method                    MP2 (unrestricted)
+  Correlated                alpha 4 occupied, 19 secondary; beta 3 occupied, 20 secondary
+  Gap, alpha                0.956144 Eh (highest occupied -1.097840, lowest secondary -0.141697)
+  Gap, beta                 0.732341 Eh (highest occupied -1.045952, lowest secondary -0.313611)
+
+Memory plan: UMP2 stage (per rank)
+----------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            66.9 MiB (measured: what the process holds before this plan)
+  Density sums                        6.1 KiB  occupied and secondary blocks of both spins
+  Densities                           9.0 KiB  over each spin's orbitals
+  batch: X batch, (ia|jb) and scratch 365.6 KiB  X whole, one walk (symmetric)
+  Planned                             380.8 KiB (persistent + phase "batch")
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Half-transformed ERIs     all 7 occupied orbitals of both spins in one batch, one symmetric walk, 220.5 KiB (each rank its own); n = 24
+  Reference energy          -75.6318742079
+  Alpha-alpha               -0.0240360318
+  Beta-beta                 -0.0111019582
+  Alpha-beta                -0.1159022858
+  E2 (UMP2)                 -0.1510402758
+  UMP2 energy               -75.7829144837
+  Density, alpha            3.962368 electrons in the 4 correlated occupied orbitals, 0.037632 in the secondary (unrelaxed)
+  Density, beta             2.967944 electrons in the 3 correlated occupied orbitals, 0.032056 in the secondary (unrelaxed)
+  Linear dependencies       none
+
+UMP2 natural orbitals (total density)
+-------------------------------------
+  Natural (24)              5 (B2) 0.994093, 4 (B1) 1.974021, 3 (A1) 1.976248, 6 (B1) 0.018310, 7 (A1) 0.016107, 2 (A1) 1.985707, 8 (A1) 0.008423, 9 (B2) 0.005579
+
+UMP2 natural alpha orbitals
+---------------------------
+  Occupied (4)              5 (B1) 0.987402, 4 (A1) 0.988330, 3 (B2) 0.991336, 2 (A1) 0.995300
+  Secondary (19)            6 (B1) 0.008602, 7 (A1) 0.007685, 8 (B2) 0.005258, 9 (A1) 0.003779, 10 (A2) 0.002326, 11 (A1) 0.002147, 12 (B1) 0.002107, 13 (B2) 0.002090
+
+UMP2 natural beta orbitals
+--------------------------
+  Occupied (3)              4 (B1) 0.987416, 3 (A1) 0.988274, 2 (A1) 0.992254
+  Secondary (20)            5 (B1) 0.008959, 6 (A1) 0.007640, 7 (A1) 0.004042, 8 (B2) 0.002843, 9 (B1) 0.002211, 10 (A1) 0.002137, 11 (A2) 0.000976, 12 (B2) 0.000974
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_cation_ump2-81624/water.mp2.h5
+  Heap, 1. MP2              67.3 MiB at most (planned 67.3 MiB), 66.7 MiB held after it (measured)
+
+Timing
+------
+  seconds                                     calls      time
+  Setup                                           1     0.014
+    Input and core AIMP setup                     1    0.0008
+    Shell pairs                                   1    0.0000
+    Workspace                                     1    0.0000
+    Overlap integrals                             1    0.0002
+      oneint::overlap                             1    0.0001
+    Kinetic energy integrals                      1    0.0001
+      oneint::kinetic                             1    0.0001
+    Nuclear attraction integrals                  1    0.0002
+      oneint::point_charge                        1    0.0002
+    Stored ERIs                                   1    0.0040
+      eri::in_memory::rows                        1    0.0040
+  MP2                                             1     0.017
+    ERI data (Direct)                             1    0.0004
+    MP2 half-transformed ERIs (direct walk)       1    0.0037
+      eri::direct::rows                           1    0.0037
+        eri::direct::quartets                   406     0.000
+      eri::direct::finish                         1    0.0000
+    MP2 integrals (ia|jb)                         6    0.0002
+    MP2 amplitudes, energy, densities             4    0.0002
+  Wall time (rank 0): 0.0 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           81.1 MiB
+  Peak Rust heap                        67.3 MiB
+  Other (C++ solver, libraries)         13.8 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    66.7 MiB    66.8 MiB
+                            held after                66.7 MiB
+  1. MP2                          peak    67.3 MiB    67.3 MiB
+                            held after                66.7 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+  Integrals
+    [4] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [5] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [6] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  Point-group symmetry
+    [7] M. Johansson, V. Veryazov, "Automatic procedure for generating symmetry adapted wavefunctions", J. Cheminform. 9, 8 (2017). doi:10.1186/s13321-017-0193-3
+  MP2
+    [8] C. Møller, M. S. Plesset, "Note on an approximation treatment for many-electron systems", Phys. Rev. 46, 618-622 (1934). doi:10.1103/PhysRev.46.618
+    [9] J. A. Pople, J. S. Binkley, R. Seeger, "Theoretical models incorporating electron correlation", Int. J. Quantum Chem. 10 (S10), 1-19 (1976). doi:10.1002/qua.560100802
+    [10] M. Head-Gordon, J. A. Pople, M. J. Frisch, "MP2 energy evaluation by direct methods", Chem. Phys. Lett. 153, 503-506 (1988). doi:10.1016/0009-2614(88)85250-3
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_cation_ump2-81624/water.bib

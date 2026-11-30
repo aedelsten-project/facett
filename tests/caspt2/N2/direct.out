@@ -1,0 +1,154 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     N2.inp
+  Basis functions           28
+  Contraction               general
+  Method                    CASPT2 (single state)
+  Electrons                 14
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Reference                 the CASSCF of N2.casscf.h5
+  ERI storage               Direct, set by --eri-storage
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 3.4 KiB
+  shell pairs               3.3 KiB
+  workspace                 64.0 MiB
+  eri data                  112.1 KiB
+  Total                     64.1 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.1 MiB  workspace included
+  One-electron integrals              12.2 KiB
+  Other                               149.8 KiB  the rest of the heap, measured
+  Planned                             64.3 MiB (persistent)
+  Left while it runs                  1.94 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 1.4 MiB (CASPT2's least, estimated)
+  Heap, Setup               64.3 MiB at most (planned 64.3 MiB), 64.3 MiB held after it (measured)
+  Reference                 the CASSCF of N2.casscf.h5
+  Workspace for the walk    64.1 MiB (80.9 KiB more, the half transform's row buffers for the planned batch)
+  Method                    CASPT2
+  IPEA shift                0
+  Imaginary shift           0
+
+Memory plan: CASPT2/NEVPT2 stage (per rank)
+-------------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            64.6 MiB (measured: what the process holds before this plan)
+  Integral classes                    245.5 KiB  each root's in turn; the secondary pairs split over the ranks
+  Densities                           739.4 KiB  gamma1-3, F4
+  integrals: X batch and its quarters 1.9 MiB  X whole, one walk (symmetric)
+  densities: density scratch          4.2 MiB  3-RDM: 36 of 36 tu at once
+  CASPT2 solve: amplitudes, metrics, couplings10.8 MiB  at most
+  Planned                             11.8 MiB (persistent + phase "CASPT2 solve")
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.94 GiB of 2.00 GiB (its phases freed)
+  Half-transformed ERIs     all 10 inactive and active orbitals in one batch, one symmetric walk, 612.5 KiB (each rank its own), one walk for all roots, rotated per root; n = 28
+
+CASPT2, root 1
+--------------
+  Heap with the classes               67.5 MiB held, 71.7 MiB at most in this stage so far (measured)
+  Reference energy          -109.0896742633
+  E2 (CASPT2)               -0.1685162114
+  CASPT2 energy             -109.2581904747
+  Reference weight          0.956093
+  Expected weight           0.90 (0.87 to 0.93): (1 + a)^(-N/2), N = 14 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  E2 without couplings      -0.1629998661
+  Iterations                13 (residual 7.194e-11)
+  Case                 E2        uncoupled
+  A         -0.0020350045    -0.0018055166
+  B+        -0.0082305027    -0.0073958461
+  B-        -0.0000002064    -0.0000001540
+  C         -0.0059648522    -0.0062211344
+  D         -0.0522265279    -0.0510400958
+  E+        -0.0075522710    -0.0065044702
+  E-        -0.0002609181    -0.0003209830
+  F+        -0.0257490508    -0.0254579765
+  F-        -0.0235746909    -0.0231334360
+  G+        -0.0125433274    -0.0121063500
+  G-        -0.0119764392    -0.0115204002
+  H+        -0.0181986805    -0.0172922683
+  H-        -0.0002037397    -0.0002012348
+  Heap, root solved         67.5 MiB held, 73.9 MiB at most in this root (measured)
+  Heap, root kept           67.5 MiB held, 73.9 MiB at most in this root (measured)
+  Heap at the end           64.4 MiB held, 73.9 MiB at most in this stage so far (measured)
+  PT2 file                  /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_direct-89657/N2.pt2.h5 (for an SI: caspt2)
+  Heap, 1. CASPT2           73.9 MiB at most (planned 76.4 MiB), 64.3 MiB held after it (measured)
+
+Timing
+------
+  seconds                                        calls      time
+  Setup                                              1     0.016
+    Input and core AIMP setup                        1    0.0045
+    Shell pairs                                      1    0.0002
+    Workspace                                        1    0.0000
+    ERI data (Direct)                                1    0.0026
+    Overlap integrals                                1    0.0003
+      oneint::overlap                                1    0.0003
+    Kinetic energy integrals                         1    0.0002
+      oneint::kinetic                                1    0.0002
+    Nuclear attraction integrals                     1    0.0003
+      oneint::point_charge                           1    0.0003
+  CASPT2                                             1     0.106
+    Direct Fock (full range)                         1     0.014
+      eri::direct::rows                              1     0.014
+        eri::direct::quartets                      231     0.000
+      eri::direct::finish                            1    0.0000
+    CASPT2 densities (3-RDM, F4)                     1    0.0053
+    CASPT2 half-transformed ERIs (direct walk)       1    0.0099
+      eri::direct::rows                              1    0.0098
+        eri::direct::quartets                      231     0.000
+      eri::direct::finish                            1    0.0000
+    CASPT2 integral classes                          1    0.0005
+    CASPT2 solve                                     1     0.065
+      PCG iterations                                 1     0.022
+    Orbital file                                     1    0.0041
+  Wall time (rank 0): 0.1 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           93.3 MiB
+  Peak Rust heap                        73.9 MiB
+  Other (C++ solver, libraries)         19.4 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    64.3 MiB    64.3 MiB
+                            held after                64.3 MiB
+  1. CASPT2                       peak    76.4 MiB    73.9 MiB
+                            held after                64.3 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+  Integrals
+    [4] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [5] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [6] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+    [7] M. Häser, R. Ahlrichs, "Improvements on the direct SCF method", J. Comput. Chem. 10, 104-111 (1989). doi:10.1002/jcc.540100111
+  Configuration interaction
+    [8] P. J. Knowles, N. C. Handy, "A new determinant-based full configuration interaction method", Chem. Phys. Lett. 111, 315-321 (1984). doi:10.1016/0009-2614(84)85513-X
+    [9] J. Olsen, B. O. Roos, P. Jørgensen, H. J. Aa. Jensen, "Determinant based configuration interaction algorithms for complete and restricted configuration interaction spaces", J. Chem. Phys. 89, 2185-2192 (1988). doi:10.1063/1.455063
+  CASPT2
+    [10] K. Andersson, P.-Å. Malmqvist, B. O. Roos, A. J. Sadlej, K. Wolinski, "Second-order perturbation theory with a CASSCF reference function", J. Phys. Chem. 94, 5483-5488 (1990). doi:10.1021/j100377a012
+    [11] K. Andersson, P.-Å. Malmqvist, B. O. Roos, "Second-order perturbation theory with a complete active space self-consistent field reference function", J. Chem. Phys. 96, 1218-1226 (1992). doi:10.1063/1.462209
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_direct-89657/N2.bib

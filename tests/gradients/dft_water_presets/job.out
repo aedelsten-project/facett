@@ -1,0 +1,452 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     water.inp
+  Basis functions           24
+  Contraction               general
+  Job                       6 stages: SCF, then Gradient, then SCF, then Gradient, then SCF, then Gradient
+  Method                    DFT (hse06), restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-10 (largest error element), at most 128 iterations
+  DFT grid                  by row (H-He 50 x 302, Li-Ne 75 x 302, Na-Ar 80 x 434, K-Kr 90 x 434, Rb-Xe 95 x 434, Cs-Rn 100 x 434) (Treutler-Ahlrichs, Lebedev-Laikov), unpruned
+  Electrons                 10
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C2v, the molecule's group (--symmetry auto)
+  Start                     model Fockian
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-14, overlap 1e-16
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/
+
+Point group
+-----------
+  Group                     C2v (Abelian)
+  Basis functions per irrep A1 11, A2 2, B1 7, B2 4
+  Standard x                0,-1,0
+  Standard y                1,0,0
+  Standard z (principal)    0,0,1
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.9 KiB
+  shell pairs               4.4 KiB
+  workspace                 64.0 MiB
+  symmetry                  8.8 KiB
+  Total                     64.0 MiB
+
+Symmetrization of the one-electron integrals
+--------------------------------------------
+  Output                                        Cleaning    max change     removed
+  --------------------------------------------------------------------------------
+  overlap                                       strict       7.435e-17   3.543e-17
+  kinetic                                       strict        2.54e-16   1.438e-17
+  nuclear_attraction                            strict       6.645e-16   2.588e-17
+
+  removed: norm of what the cleaning took out, relative to the matrix's. Strict outputs show rounding;
+  averaged ones how far the environment is from the group's symmetry.
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs (x2)         5.1 MiB
+  Other                               147.0 KiB  the rest of the heap, measured
+  Planned                             69.2 MiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 307.1 KiB (SCF's least, estimated)
+  Heap, Setup               69.3 MiB at most (planned 69.2 MiB), 69.2 MiB held after it (measured)
+
+Stage 1 of 6: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            110.3 MiB (measured: what the process holds before this plan)
+  Solver history                      239.6 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             239.6 KiB (persistent)
+  Left while it runs                  1.89 GiB of 2.00 GiB
+  Left after it                       1.89 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              41.1 MiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 5.1 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1        -76.1810820502                  4.786e-2    3.409e-1  start                                0.05
+     2        -76.3300803666    -1.4900e-1    1.795e-2    1.482e-1  ADIIS                                0.05
+     3        -76.3402297619    -1.0149e-2    9.979e-3    6.106e-2  ADIIS                                0.04
+     4        -76.3427737181    -2.5440e-3    6.898e-3    5.027e-2  ADIIS+DIIS (61%)                     0.05
+     5        -76.3450905091    -2.3168e-3    1.476e-3    1.103e-2  ADIIS+DIIS (50%)                     0.05
+     6        -76.3451978061    -1.0730e-4    2.142e-4    1.591e-3  ADIIS+DIIS (11%)                     0.04
+     7        -76.3451962721     1.5339e-6    2.885e-4    2.151e-3  quasi-Newton (0), rejected           0.04
+     8        -76.3452001935    -2.3875e-6    1.160e-5    8.182e-5  rotation search (0.447)              0.04
+     9        -76.3452002004    -6.8064e-9    1.633e-6    1.316e-5  quasi-Newton (1)                     0.04
+    10        -76.3452002005   -1.1906e-10    4.035e-7    2.795e-6  quasi-Newton (2)                     0.04
+    11        -76.3452002005   -7.9581e-12    6.981e-9    5.583e-8  quasi-Newton (3)                     0.04
+    12        -76.3452002005    2.8422e-14   4.516e-10    4.686e-9  quasi-Newton (4)                     0.04
+    13        -76.3452002005   -4.2633e-14   2.744e-11   2.369e-10  quasi-Newton (5)                     0.04
+    14        -76.3452002005    4.2633e-14   5.885e-13   6.464e-12  quasi-Newton (6)                     0.04
+Converged to energy -76.3452002005
+
+Result
+------
+  Final energy              -76.3452002005 Eh
+  Converged                 yes
+  Occupied per irrep        A1 3, B1 1, B2 1
+  Fock symmetrization       largest change 4.108e-15 (averaged in every build)
+  Density asymmetry         3.079e-15 of the largest element
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  O1                 H1                 H2
+  ---------------    ---------------    ---------------
+   1s      2.0049     1s      1.0969     1s      1.0969
+   2s      1.8281     2s     -0.3182     2s     -0.3182
+   3s     -0.1773     2p      0.0863     2p      0.0863
+   2p      4.7766    ---------------    ---------------
+   3p     -0.1736    Sum      0.8651    Sum      0.8651
+   3d      0.0111    Charge   0.1349    Charge   0.1349
+  ---------------
+  Sum      8.2698
+  Charge  -0.2698
+
+  Centre      Charge   Valence
+  ----------------------------
+  O1         -0.2698    2.1000
+  H1          0.1349    1.0583
+  H2          0.1349    1.0583
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  O1-H1       1.0327    O1-H2       1.0327
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_preset_functional_gradients-31531/water.scf.h5
+  Heap, 1. SCF              110.6 MiB at most (planned 110.6 MiB), 69.2 MiB held after it (measured)
+
+Stage 2 of 6: Gradient
+----------------------
+
+Nuclear gradient
+----------------
+  Method                    RKS
+  Moving coordinates        9 of 9
+  Rigid motions             zero modes (free molecule; not projected from this gradient)
+
+  Centre               x (Eh/bohr)                 y                 z
+      0  O1          0.0000000000      0.0000000000     -0.0111050773
+      1  H1          0.0000000000     -0.0034205647      0.0055525387
+      2  H2         -0.0000000000      0.0034205647      0.0055525387
+
+  Largest element           1.111e-2 Eh/bohr
+  RMS                       4.812e-3 Eh/bohr
+  Heap, 2. Gradient         76.5 MiB at most, 69.2 MiB held after it (measured)
+
+Stage 3 of 6: SCF
+-----------------
+  Start                     the SCF of this run (SCF energy -76.3452002005)
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            110.3 MiB (measured: what the process holds before this plan)
+  Solver history                      239.6 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             239.6 KiB (persistent)
+  Left while it runs                  1.89 GiB of 2.00 GiB
+  Left after it                       1.89 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              41.1 MiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 5.1 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1        -76.3812491552                  1.530e-3    1.115e-2  start                                0.03
+     2        -76.3813670845    -1.1793e-4    6.443e-5    5.617e-4  ADIIS+DIIS (11%)                     0.03
+     3        -76.3813672348    -1.5034e-7    5.879e-5    4.243e-4  quasi-Newton (0)                     0.03
+     4        -76.3813674049    -1.7006e-7    1.185e-5    9.711e-5  quasi-Newton (1)                     0.03
+     5        -76.3813674148    -9.9855e-9    2.759e-6    2.119e-5  quasi-Newton (2)                     0.03
+     6        -76.3813674152   -3.9879e-10    5.119e-7    3.978e-6  quasi-Newton (3)                     0.03
+     7        -76.3813674153   -1.3415e-11    5.581e-8    3.355e-7  quasi-Newton (4)                     0.03
+     8        -76.3813674153   -2.4158e-13    4.381e-9    2.771e-8  quasi-Newton (5)                     0.03
+     9        -76.3813674153      0.0000e0   2.473e-10    1.615e-9  quasi-Newton (6)                     0.03
+    10        -76.3813674153   -1.4211e-14   8.743e-12   5.919e-11  quasi-Newton (7)                     0.03
+Converged to energy -76.3813674153
+
+Result
+------
+  Final energy              -76.3813674153 Eh
+  Converged                 yes
+  Occupied per irrep        A1 3, B1 1, B2 1
+  Fock symmetrization       largest change 2.998e-15 (averaged in every build)
+  Density asymmetry         3.092e-15 of the largest element
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  O1                 H1                 H2
+  ---------------    ---------------    ---------------
+   1s      2.0053     1s      1.0917     1s      1.0917
+   2s      1.8420     2s     -0.3173     2s     -0.3173
+   3s     -0.1840     2p      0.0866     2p      0.0866
+   2p      4.7722    ---------------    ---------------
+   3p     -0.1680    Sum      0.8610    Sum      0.8610
+   3d      0.0104    Charge   0.1390    Charge   0.1390
+  ---------------
+  Sum      8.2780
+  Charge  -0.2780
+
+  Centre      Charge   Valence
+  ----------------------------
+  O1         -0.2780    2.1045
+  H1          0.1390    1.0624
+  H2          0.1390    1.0624
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  O1-H1       1.0339    O1-H2       1.0339    H1-H2       0.0104
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_preset_functional_gradients-31531/water.scf.h5
+  Heap, 3. SCF              110.6 MiB at most (planned 110.6 MiB), 69.2 MiB held after it (measured)
+
+Stage 4 of 6: Gradient
+----------------------
+
+Nuclear gradient
+----------------
+  Method                    RKS
+  Moving coordinates        9 of 9
+  Rigid motions             zero modes (free molecule; not projected from this gradient)
+
+  Centre               x (Eh/bohr)                 y                 z
+      0  O1         -0.0000000000     -0.0000000000     -0.0149117586
+      1  H1         -0.0000000000     -0.0048436343      0.0074558793
+      2  H2          0.0000000000      0.0048436343      0.0074558793
+
+  Largest element           1.491e-2 Eh/bohr
+  RMS                       6.502e-3 Eh/bohr
+  Heap, 4. Gradient         76.5 MiB at most, 69.2 MiB held after it (measured)
+
+Stage 5 of 6: SCF
+-----------------
+  Start                     the SCF of this run (SCF energy -76.3813674153)
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            110.3 MiB (measured: what the process holds before this plan)
+  Solver history                      239.6 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             239.6 KiB (persistent)
+  Left while it runs                  1.89 GiB of 2.00 GiB
+  Left after it                       1.89 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              41.1 MiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 5.1 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1        -76.3720310358                  2.470e-3    2.000e-2  start                                0.03
+     2        -76.3722260903    -1.9505e-4    1.864e-4    1.190e-3  ADIIS+DIIS (20%)                     0.03
+     3        -76.3722267784    -6.8807e-7    1.485e-4    1.088e-3  quasi-Newton (0)                     0.03
+     4        -76.3722279283    -1.1499e-6    1.419e-5    1.373e-4  quasi-Newton (1)                     0.03
+     5        -76.3722279376    -9.2859e-9    3.788e-6    3.050e-5  quasi-Newton (2)                     0.03
+     6        -76.3722279383   -7.1709e-10    1.996e-7    1.266e-6  quasi-Newton (3)                     0.03
+     7        -76.3722279383   -3.1974e-12    2.556e-8    2.086e-7  quasi-Newton (4)                     0.03
+     8        -76.3722279383   -4.2633e-14    1.382e-9    1.061e-8  quasi-Newton (5)                     0.03
+     9        -76.3722279383    1.4211e-14   6.483e-11   5.765e-10  quasi-Newton (6)                     0.03
+    10        -76.3722279383      0.0000e0   8.682e-12   8.567e-11  quasi-Newton (7)                     0.03
+Converged to energy -76.3722279383
+
+Result
+------
+  Final energy              -76.3722279383 Eh
+  Converged                 yes
+  Occupied per irrep        A1 3, B1 1, B2 1
+  Fock symmetrization       largest change 5.329e-15 (averaged in every build)
+  Density asymmetry         3.198e-15 of the largest element
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  O1                 H1                 H2
+  ---------------    ---------------    ---------------
+   1s      2.0042     1s      1.0847     1s      1.0847
+   2s      1.8359     2s     -0.3179     2s     -0.3179
+   3s     -0.1778     2p      0.0870     2p      0.0870
+   2p      4.7659    ---------------    ---------------
+   3p     -0.1467    Sum      0.8538    Sum      0.8538
+   3d      0.0109    Charge   0.1462    Charge   0.1462
+  ---------------
+  Sum      8.2925
+  Charge  -0.2925
+
+  Centre      Charge   Valence
+  ----------------------------
+  O1         -0.2925    2.1000
+  H1          0.1462    1.0600
+  H2          0.1462    1.0600
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  O1-H1       1.0297    O1-H2       1.0297    H1-H2       0.0102
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_preset_functional_gradients-31531/water.scf.h5
+  Heap, 5. SCF              110.6 MiB at most (planned 110.6 MiB), 69.2 MiB held after it (measured)
+
+Stage 6 of 6: Gradient
+----------------------
+
+Nuclear gradient
+----------------
+  Method                    RKS
+  Moving coordinates        9 of 9
+  Rigid motions             zero modes (free molecule; not projected from this gradient)
+
+  Centre               x (Eh/bohr)                 y                 z
+      0  O1         -0.0000000000      0.0000000000     -0.0044536651
+      1  H1         -0.0000000000      0.0008650551      0.0022268325
+      2  H2         -0.0000000000     -0.0008650551      0.0022268325
+
+  Largest element           4.454e-3 Eh/bohr
+  RMS                       1.863e-3 Eh/bohr
+  Heap, 6. Gradient         76.5 MiB at most, 69.2 MiB held after it (measured)
+
+Timing
+------
+  seconds                                      calls      time
+  Setup                                            1     0.018
+    Input and core AIMP setup                      1    0.0017
+    Shell pairs                                    1    0.0001
+    Workspace                                      1    0.0000
+    Overlap integrals                              1    0.0004
+      oneint::overlap                              1    0.0002
+    Kinetic energy integrals                       1    0.0002
+      oneint::kinetic                              1    0.0002
+    Nuclear attraction integrals                   1    0.0007
+      oneint::point_charge                         1    0.0006
+    Stored ERIs                                    1     0.013
+      eri::in_memory::rows                         2     0.013
+  SCF                                              3     1.300
+    Model Fock guess                               1     0.013
+      oneint::projection_overlap                   1    0.0001
+    SCF iterations                                 3     1.281
+      DFT grid                                     3     0.100
+      Exchange-correlation                        34     1.159
+      SCF history update                          34    0.0003
+      SCF step                                    31    0.0014
+    Orbital file                                   3    0.0036
+  Gradient                                         3     0.348
+    ERI data (Direct)                              3    0.0012
+    Gradient: nuclear repulsion                    3    0.0000
+    Gradient: kinetic energy                       3    0.0003
+      oneint::contract_kinetic_gradient            3    0.0003
+        oneint::allreduce                          3    0.0000
+    Gradient: nuclear attraction                   3    0.0011
+      oneint::contract_point_charge_gradient       3    0.0010
+        oneint::allreduce                          3    0.0000
+    Gradient: overlap (Pulay)                      3    0.0002
+      oneint::contract_overlap_gradient            3    0.0002
+        oneint::allreduce                          3     0.000
+    Gradient: two-electron                         3     0.041
+    Gradient: long-range exchange                  1     0.013
+    Gradient: exchange-correlation                 3     0.291
+      DFT grid                                     3     0.014
+  Wall time (rank 0): 1.7 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)           68.8 MiB
+  Peak Rust heap                       110.6 MiB
+  Other (C++ solver, libraries)              0 B
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    69.2 MiB    69.3 MiB
+                            held after                69.2 MiB
+  1. SCF                          peak   110.6 MiB   110.6 MiB
+                            held after                69.2 MiB
+  2. Gradient                     peak           -    76.5 MiB
+                            held after                69.2 MiB
+  3. SCF                          peak   110.6 MiB   110.6 MiB
+                            held after                69.2 MiB
+  4. Gradient                     peak           -    76.5 MiB
+                            held after                69.2 MiB
+  5. SCF                          peak   110.6 MiB   110.6 MiB
+                            held after                69.2 MiB
+  6. Gradient                     peak           -    76.5 MiB
+                            held after                69.2 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+    [4] B.O. Roos, R. Lindh, P.-A. Malmqvist, V. Veryazov, P.-O. Widmark. J. Phys. Chem. A 108 (2004) 2851-2858. doi:10.1021/jp031064+
+    [5] P.-O. Widmark, P.-A. Malmqvist, B.O. Roos. Theor. Chim. Acta 77 (1990) 291-306. doi:10.1007/bf01120130
+  Integrals
+    [6] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [7] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [8] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  Point-group symmetry
+    [9] M. Johansson, V. Veryazov, "Automatic procedure for generating symmetry adapted wavefunctions", J. Cheminform. 9, 8 (2017). doi:10.1186/s13321-017-0193-3
+  DFT integration grid
+    [10] O. Treutler, R. Ahlrichs, "Efficient molecular numerical integration schemes", J. Chem. Phys. 102, 346-354 (1995). doi:10.1063/1.469408
+    [11] V. I. Lebedev, D. N. Laikov, "A quadrature formula for the sphere of the 131st algebraic order of accuracy", unpublished work (1999)
+    [12] A. D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys. 88, 2547-2553 (1988). doi:10.1063/1.454033
+  Exchange-correlation functionals
+    [13] S. Lehtola, C. Steigemann, M. J.T. Oliveira, and M. A.L. Marques.,  SoftwareX 7, 1–5 (2018). doi:10.1016/j.softx.2017.11.002
+    [14] J. Heyd, G. E. Scuseria, and M. Ernzerhof.,  J. Chem. Phys. 118, 8207 (2003). doi:10.1063/1.1564060
+    [15] J. Heyd, G. E. Scuseria, and M. Ernzerhof.,  J. Chem. Phys. 124, 219906 (2006). doi:10.1063/1.2204597
+    [16] A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, and G. E. Scuseria.,  J. Chem. Phys. 125, 224106 (2006). doi:10.1063/1.2404663
+    [17] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020). doi:10.1021/acs.jpclett.0c02405
+    [18] J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020). doi:10.1021/acs.jpclett.0c03077
+    [19] M. Bursch, H. Neugebauer, S. Ehlert, and S. Grimme.,  J. Chem. Phys. 156, 134105 (2022). doi:10.1063/5.0086040
+  SCF
+    [20] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [21] W. Kohn, L. J. Sham, "Self-consistent equations including exchange and correlation effects", Phys. Rev. 140, A1133-A1138 (1965). doi:10.1103/PhysRev.140.A1133
+    [22] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [23] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [24] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [25] X. Hu, W. Yang, "Accelerating self-consistent field convergence with the augmented Roothaan-Hall energy function", J. Chem. Phys. 132, 054109 (2010). doi:10.1063/1.3304922
+    [26] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [27] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [28] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [29] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+  Population analysis
+    [30] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [31] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [32] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Integral derivatives
+    [33] T. Helgaker, P. R. Taylor, "On the evaluation of derivatives of Gaussian integrals", Theor. Chim. Acta 83, 177-183 (1992). doi:10.1007/BF01132826
+  Nuclear gradients
+    [34] B. G. Johnson, P. M. W. Gill, J. A. Pople, "The performance of a family of density functional methods", J. Chem. Phys. 98, 5612-5626 (1993). doi:10.1063/1.464906
+    [35] P. Pulay, "Ab initio calculation of force constants and equilibrium geometries in polyatomic molecules. I. Theory", Mol. Phys. 17, 197-204 (1969). doi:10.1080/00268976900100941
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-water_preset_functional_gradients-31531/water.bib

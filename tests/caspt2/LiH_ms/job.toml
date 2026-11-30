@@ -1,0 +1,21 @@
+# MS-CASPT2: LiH at 6 bohr, SA-2 CASSCF(2,2) over the sigma pair (both roots 1Sigma+, so
+# they couple), then MS-CASPT2 over both roots.
+[system]
+system = "LiH.inp"
+eri-storage = "stored"
+
+[[stage]]
+method = "scf"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "casscf"
+max-orbital-gradient = 1e-8
+energy-change = 1e-12
+cas = [2, 2]
+roots = 2
+
+[[stage]]
+method = "caspt2"
+residual = 1e-10
+multistate = "ms"

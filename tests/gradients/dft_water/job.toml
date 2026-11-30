@@ -1,0 +1,46 @@
+# RKS of water/cc-pVDZ (C2v) with LDA, PBE, TPSS, B3LYP and CAM-B3LYP, each with its nuclear gradient.
+[system]
+system = "water.inp"
+symmetry = "auto"
+schwarz-threshold = 1e-14
+overlap-threshold = 1e-16
+
+[[stage]]
+method = "scf"
+xc = "lda"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "gradient"
+
+[[stage]]
+method = "scf"
+xc = "pbe"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "gradient"
+
+[[stage]]
+method = "scf"
+xc = "tpss"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "gradient"
+
+[[stage]]
+method = "scf"
+xc = "b3lyp"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "gradient"
+
+[[stage]]
+method = "scf"
+xc = "hyb_gga_xc_cam_b3lyp"
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "gradient"

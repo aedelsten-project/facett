@@ -1,0 +1,363 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     water.inp
+  Basis functions           24
+  Contraction               general
+  Job                       2 stages: SCF, then Optimize
+  Method                    DFT (pbe), restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-10 (largest error element), at most 128 iterations
+  DFT grid                  by row (H-He 50 x 302, Li-Ne 75 x 302, Na-Ar 80 x 434, K-Kr 90 x 434, Rb-Xe 95 x 434, Cs-Rn 100 x 434) (Treutler-Ahlrichs, Lebedev-Laikov), unpruned
+  Electrons                 10
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Environment               external multipoles
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Start                     model Fockian
+  ERI storage               Stored, S1 (dense), chosen automatically
+  Screening                 Schwarz 1e-14, overlap 1e-16
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 2.9 KiB
+  shell pairs               4.4 KiB
+  workspace                 64.0 MiB
+  external multipoles       168 B
+  Total                     64.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              2.5 MiB
+  Other                               132.6 KiB  the rest of the heap, measured
+  Planned                             66.7 MiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 307.1 KiB (SCF's least, estimated)
+  Heap, Setup               66.7 MiB at most (planned 66.7 MiB), 66.7 MiB held after it (measured)
+
+Stage 1 of 2: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            107.7 MiB (measured: what the process holds before this plan)
+  Solver history                      239.6 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             239.6 KiB (persistent)
+  Left while it runs                  1.89 GiB of 2.00 GiB
+  Left after it                       1.89 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              41.0 MiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 2.5 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1        -76.1764056766                  4.637e-2    3.113e-1  start                                0.01
+     2        -76.2810368677    -1.0463e-1    2.993e-2    2.084e-1  ADIIS                                0.01
+     3        -76.2554288015     2.5608e-2    3.759e-2    2.509e-1  ADIIS, rejected                      0.01
+     4        -76.3029507991    -2.1914e-2    9.617e-3    6.887e-2  line search (0.404)                  0.01
+     5        -76.3301385711    -2.7188e-2    4.972e-3    2.898e-2  ADIIS+DIIS (69%)                     0.01
+     6        -76.3312022286    -1.0637e-3    1.902e-3    1.382e-2  ADIIS+DIIS (29%)                     0.01
+     7        -76.3313830903    -1.8086e-4    4.225e-4    3.047e-3  ADIIS+DIIS (14%)                     0.01
+     8        -76.3313597783     2.3312e-5    7.853e-4    5.713e-3  quasi-Newton (0), rejected           0.01
+     9        -76.3313925429    -9.4526e-6    3.202e-5    2.273e-4  rotation search (0.349)              0.01
+    10        -76.3313925760    -3.3071e-8    2.294e-5    1.679e-4  quasi-Newton (1)                     0.01
+    11        -76.3313926116    -3.5681e-8    5.018e-7    3.865e-6  quasi-Newton (2)                     0.01
+    12        -76.3313926117   -9.6350e-12    2.426e-7    1.881e-6  quasi-Newton (3)                     0.01
+    13        -76.3313926117   -2.8990e-12    2.293e-9    1.151e-8  quasi-Newton (4)                     0.01
+    14        -76.3313926117   -1.2790e-13   5.611e-10    2.667e-9  quasi-Newton (5)                     0.01
+    15        -76.3313926117    9.9476e-14   3.364e-11   1.519e-10  quasi-Newton (6)                     0.01
+    16        -76.3313926117   -7.1054e-14   8.299e-12   3.854e-11  quasi-Newton (7)                     0.01
+Converged to energy -76.3313926117
+
+Result
+------
+  Final energy              -76.3313926117 Eh
+  Converged                 yes
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  O1                 H1                 H2
+  ---------------    ---------------    ---------------
+   1s      2.0060     1s      1.0409     1s      1.1101
+   2s      1.8647     2s     -0.2950     2s     -0.2810
+   3s     -0.1348     2p      0.0751     2p      0.0782
+   2p      4.7067    ---------------    ---------------
+   3p     -0.1805    Sum      0.8210    Sum      0.9072
+   3d      0.0097    Charge   0.1790    Charge   0.0928
+  ---------------
+  Sum      8.2718
+  Charge  -0.2718
+
+  Centre      Charge   Valence
+  ----------------------------
+  O1         -0.2718    2.0774
+  H1          0.1790    1.0402
+  H2          0.0928    1.0511
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  O1-H1       1.0041    O1-H2       1.0377
+
+  Orbital file              /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_embedded/water.scf.h5
+  Heap, 1. SCF              108.0 MiB at most (planned 107.9 MiB), 66.7 MiB held after it (measured)
+
+Stage 2 of 2: Optimize
+----------------------
+
+Geometry optimization
+---------------------
+  Method                    RKS
+  Moving coordinates        5 of 9 (Cartesian, the input's frame)
+  Rigid motions             fixed by the environment or what is frozen
+  Hessian                   model (bonds, bends and torsions of the QM atoms and 0 embedding AIMPs within reach), BFGS updates
+  Step                      rational function, restricted to a trust radius (first 0.3 bohr)
+  Convergence               gradient max 1e-6 and RMS 1e-6 Eh/bohr, step max 1e-5 and RMS 1e-5 bohr, energy change 1e-10 Eh
+  Steps at most             100
+  Trajectory                /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_embedded/water.opt.xyz
+  SCF, Time                 each geometry's Fock builds and wall time, its SCF and gradient (the first: its SCF the stage before, the time its gradient's)
+
+  Geom         Energy (Eh)      Change   Max grad   RMS grad   Max step   RMS step    Trust   SCF  Time (s)
+     1      -76.3313926117               2.07e-2    1.48e-2    2.81e-1    1.34e-1     0.300    16       0.1
+     2      -76.3332936365   -1.90e-3    1.29e-2    8.16e-3    1.36e-1    7.85e-2     0.600    16       0.3
+     3      -76.3334349127   -1.41e-4    1.14e-2    7.42e-3    3.06e-2    1.96e-2     0.044    16       0.3
+     4      -76.3338058272   -3.71e-4    2.76e-3    1.70e-3    8.39e-2    3.92e-2     0.088    14       0.3
+     5      -76.3340467535   -2.41e-4    2.71e-3    1.99e-3    1.71e-1    7.85e-2     0.176    14       0.3
+     6      -76.3344100015   -3.63e-4    7.37e-3    4.27e-3    2.09e-1    9.70e-2     0.351    14       0.3
+     7      -76.3345981079   -1.88e-4    1.29e-2    7.80e-3    4.31e-2    2.24e-2     0.351    16       0.3
+     8      -76.3348425906   -2.44e-4    5.12e-3    3.32e-3    2.37e-1    1.38e-1     0.351    14       0.3
+     9      -76.3350037054   -1.61e-4    4.64e-3    3.13e-3    1.74e-1    9.37e-2     0.351    16       0.3
+    10      -76.3355058189   -5.02e-4    9.71e-3    5.07e-3    7.92e-2    4.54e-2     0.351    15       0.3
+    11      -76.3356617266   -1.56e-4    3.14e-3    1.84e-3    1.55e-1    8.18e-2     0.351    14       0.3
+    12      -76.3358890072   -2.27e-4    7.50e-3    5.10e-3    1.58e-1    9.12e-2     0.351    14       0.3
+    13      -76.3361198000   -2.31e-4    8.79e-3    5.17e-3    4.42e-2    2.89e-2     0.351    14       0.3
+    14      -76.3363865368   -2.67e-4    4.97e-3    2.59e-3    2.66e-1    1.57e-1     0.351    13       0.3
+    15      -76.3364302035   -4.37e-5    1.67e-2    1.02e-2    6.39e-2    3.65e-2     0.088    16       0.3
+    16      -76.3370067400   -5.77e-4    3.02e-3    1.49e-3    1.10e-1    7.85e-2     0.176    17       0.3
+    17      -76.3373207258   -3.14e-4    2.89e-3    1.98e-3    2.34e-1    1.57e-1     0.351    14       0.3
+            -76.3371830830    +1.38e-4  rejected (the energy rose); trust radius 0.088       16       0.2
+    18      -76.3374755185   -1.55e-4    4.16e-3    2.98e-3    1.12e-1    7.85e-2     0.176    16       0.3
+    19      -76.3378048047   -3.29e-4    6.24e-3    4.20e-3    2.51e-1    1.57e-1     0.351    14       0.3
+    20      -76.3378432706   -3.85e-5    2.54e-2    1.24e-2    4.99e-2    3.70e-2     0.088    16       0.3
+    21      -76.3386339177   -7.91e-4    8.34e-3    4.40e-3    1.44e-1    7.85e-2     0.176    14       0.3
+    22      -76.3392284789   -5.95e-4    5.17e-3    3.64e-3    2.93e-1    1.57e-1     0.351    13       0.3
+    23      -76.3400718134   -8.43e-4    1.90e-2    8.79e-3    2.19e-1    1.18e-1     0.702    15       0.3
+            -76.3394580171    +6.14e-4  rejected (the energy rose); trust radius 0.066       15       0.2
+    24      -76.3403342425   -2.62e-4    1.01e-2    5.25e-3    5.38e-2    2.96e-2     0.066    15       0.3
+    25      -76.3407399240   -4.06e-4    4.78e-3    2.93e-3    1.04e-1    5.91e-2     0.132    14       0.3
+    26      -76.3412638877   -5.24e-4    7.95e-3    3.89e-3    1.97e-1    1.18e-1     0.265    14       0.3
+    27      -76.3419022005   -6.38e-4    2.21e-2    1.01e-2    1.56e-1    7.73e-2     0.529    14       0.3
+    28      -76.3424274052   -5.25e-4    1.74e-2    1.04e-2    1.53e-1    1.03e-1     0.529    16       0.3
+    29      -76.3437674976   -1.34e-3    1.99e-2    9.90e-3    2.61e-1    1.70e-1     0.529    14       0.3
+    30      -76.3451711223   -1.40e-3    2.12e-2    1.50e-2    3.71e-1    2.37e-1     0.529    14       0.3
+    31      -76.3453228138   -1.52e-4    3.25e-2    2.22e-2    1.14e-1    5.91e-2     0.132    17       0.3
+    32      -76.3481637056   -2.84e-3    1.46e-2    8.99e-3    1.68e-1    9.65e-2     0.265    17       0.3
+    33      -76.3497216954   -1.56e-3    4.81e-3    3.27e-3    3.56e-1    2.13e-1     0.529    15       0.3
+    34      -76.3506391067   -9.17e-4    2.32e-2    1.41e-2    1.04e-1    4.97e-2     0.529    15       0.3
+    35      -76.3515402241   -9.01e-4    5.76e-3    3.16e-3    1.71e-1    8.36e-2     0.529    15       0.3
+    36      -76.3521883628   -6.48e-4    4.84e-3    3.61e-3    3.06e-1    1.49e-1     0.529    14       0.3
+    37      -76.3525997392   -4.11e-4    1.49e-2    8.85e-3    4.18e-2    2.91e-2     0.529    14       0.3
+    38      -76.3529744820   -3.75e-4    3.80e-3    1.92e-3    9.25e-2    4.37e-2     0.529    14       0.3
+    39      -76.3531365277   -1.62e-4    3.07e-3    1.68e-3    2.40e-1    1.21e-1     0.529    13       0.3
+    40      -76.3532759330   -1.39e-4    9.88e-3    5.52e-3    4.61e-2    2.47e-2     0.529    16       0.3
+    41      -76.3534723644   -1.96e-4    2.13e-3    1.42e-3    1.25e-1    7.27e-2     0.529    14       0.3
+    42      -76.3537104109   -2.38e-4    3.38e-3    1.85e-3    2.29e-1    1.29e-1     0.529    15       0.3
+            -76.3536751884    +3.52e-5  rejected (the energy rose); trust radius 0.072       15       0.2
+    43      -76.3538172093   -1.07e-4    2.81e-3    1.66e-3    1.35e-1    6.43e-2     0.144    15       0.3
+    44      -76.3540116885   -1.94e-4    2.29e-3    1.58e-3    2.20e-1    1.02e-1     0.287    14       0.3
+    45      -76.3542230232   -2.11e-4    4.58e-3    2.56e-3    1.35e-1    7.12e-2     0.287    14       0.3
+    46      -76.3544074242   -1.84e-4    3.58e-3    2.33e-3    2.59e-1    1.29e-1     0.287    14       0.3
+    47      -76.3544577353   -5.03e-5    7.83e-3    4.90e-3    6.89e-2    3.21e-2     0.072    16       0.3
+    48      -76.3546909751   -2.33e-4    6.37e-3    2.98e-3    3.53e-2    2.85e-2     0.144    14       0.3
+    49      -76.3547919587   -1.01e-4    1.71e-3    1.05e-3    8.37e-2    6.43e-2     0.144    15       0.3
+    50      -76.3549487203   -1.57e-4    3.99e-3    2.31e-3    1.90e-1    1.29e-1     0.287    13       0.3
+    51      -76.3550133466   -6.46e-5    8.08e-3    5.31e-3    7.76e-2    4.57e-2     0.287    15       0.4
+    52      -76.3551537180   -1.40e-4    1.06e-3    5.11e-4    4.57e-2    3.44e-2     0.287    15       0.3
+    53      -76.3551991812   -4.55e-5    6.85e-4    4.05e-4    1.03e-1    7.96e-2     0.287    14       0.3
+    54      -76.3552255755   -2.64e-5    2.14e-3    1.85e-3    2.90e-2    2.06e-2     0.287    15       0.3
+    55      -76.3552483604   -2.28e-5    8.88e-4    4.38e-4    1.92e-2    1.53e-2     0.287    13       0.3
+    56      -76.3552565880   -8.23e-6    8.49e-4    4.45e-4    5.29e-2    3.98e-2     0.287    13       0.3
+    57      -76.3552697214   -1.31e-5    1.02e-3    5.36e-4    1.73e-2    1.23e-2     0.287    14       0.3
+    58      -76.3552762691   -6.55e-6    4.92e-4    2.96e-4    2.59e-2    2.00e-2     0.287    12       0.3
+    59      -76.3552820443   -5.78e-6    6.47e-4    3.90e-4    7.45e-3    4.54e-3     0.287    14       0.3
+    60      -76.3552834510   -1.41e-6    3.56e-4    2.12e-4    2.37e-3    1.32e-3     0.287    13       0.3
+    61      -76.3552839070   -4.56e-7    6.95e-5    5.14e-5    4.71e-3    3.87e-3     0.287    12       0.3
+    62      -76.3552840359   -1.29e-7    6.86e-5    4.50e-5    8.28e-4    6.70e-4     0.287    12       0.2
+    63      -76.3552840492   -1.34e-8    9.39e-6    5.59e-6    1.66e-4    9.87e-5     0.287    12       0.2
+    64      -76.3552840496  -3.55e-10    4.40e-7*   2.53e-7*   3.77e-6*   2.54e-6*    0.287    11       0.2
+    65      -76.3552840496  -7.82e-13*   2.16e-9*   1.30e-9*   1.39e-7*   1.04e-7*    0.287     9       0.2
+
+  Converged                 at geometry 65
+  Final energy              -76.3552840496 Eh
+
+Optimized geometry (bohr)
+-------------------------
+    O1           0.0000000000     0.1000000000     0.3000000000
+    H1          -0.9988361936     1.0893403988    -0.9000000000
+    H2           0.4864031668     1.4582836549     1.4758773262
+
+Gradient at the optimized geometry
+----------------------------------
+
+  Centre               x (Eh/bohr)                 y                 z
+      0  O1                frozen            frozen            frozen
+      1  H1          0.0000000011     -0.0000000022            frozen
+      2  H2          0.0000000001     -0.0000000013     -0.0000000009
+
+  Largest element           2.162e-9 Eh/bohr
+  RMS                       1.297e-9 Eh/bohr
+
+  Orbital file              /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_embedded/water.scf.h5
+  Heap, 2. Optimize         130.8 MiB at most (planned 130.7 MiB), 66.7 MiB held after it (measured)
+
+Timing
+------
+  seconds                                      calls      time
+  Setup                                            1    0.0038
+    Input and core AIMP setup                      1    0.0003
+    Shell pairs                                    1    0.0000
+    Workspace                                      1    0.0000
+    Overlap integrals                              1    0.0001
+      oneint::overlap                              1    0.0001
+    Kinetic energy integrals                       1    0.0001
+      oneint::kinetic                              1    0.0001
+    Nuclear attraction integrals                   1    0.0001
+      oneint::point_charge                         1    0.0001
+    Point charges / multipoles                     1    0.0001
+      oneint::point_charge                         1    0.0001
+    Stored ERIs                                    1    0.0028
+      eri::in_memory::rows                         1    0.0028
+  SCF                                              1     0.232
+    Model Fock guess                               1    0.0077
+      oneint::projection_overlap                   1    0.0001
+    SCF iterations                                 1     0.222
+      DFT grid                                     1     0.028
+      Exchange-correlation                        16     0.189
+      SCF history update                          16    0.0001
+      SCF step                                    15    0.0007
+    Orbital file                                   1    0.0016
+  Optimize                                         1    19.167
+    ERI data (Direct)                             65     0.021
+    Gradient: nuclear repulsion                   65    0.0001
+    Gradient: kinetic energy                      65    0.0035
+      oneint::contract_kinetic_gradient           65    0.0034
+        oneint::allreduce                         65    0.0000
+    Gradient: nuclear attraction                  65     0.014
+      oneint::contract_point_charge_gradient      65     0.013
+        oneint::allreduce                         65    0.0000
+    Gradient: multipoles                          65    0.0036
+      oneint::contract_point_charge_gradient      65    0.0035
+        oneint::allreduce                         65    0.0000
+    Gradient: overlap (Pulay)                     65    0.0017
+      oneint::contract_overlap_gradient           65    0.0017
+        oneint::allreduce                         65    0.0000
+    Gradient: two-electron                        65     0.527
+    Gradient: exchange-correlation                65     4.426
+      DFT grid                                    65     0.261
+    Input and core AIMP setup                     67     0.019
+    Shell pairs                                   67    0.0007
+    Workspace                                     67     0.048
+    Overlap integrals                             67    0.0027
+      oneint::overlap                             67    0.0026
+    Kinetic energy integrals                      67    0.0028
+      oneint::kinetic                             67    0.0028
+    Nuclear attraction integrals                  67    0.0042
+      oneint::point_charge                        67    0.0042
+    Point charges / multipoles                    67    0.0044
+      oneint::point_charge                        67    0.0044
+    Stored ERIs                                   67     0.159
+      eri::in_memory::rows                        67     0.157
+    Overlap with restart basis                    67    0.0044
+      oneint::projection_overlap                  67    0.0044
+    SCF iterations                                67    13.562
+      DFT grid                                    67     1.737
+      Exchange-correlation                       960    11.701
+      SCF history update                         960    0.0076
+      SCF step                                   893     0.037
+    Orbital file                                   1    0.0011
+  Wall time (rank 0): 19.4 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)          192.9 MiB
+  Peak Rust heap                       130.8 MiB
+  Other (C++ solver, libraries)         62.1 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    66.7 MiB    66.7 MiB
+                            held after                66.7 MiB
+  1. SCF                          peak   107.9 MiB   108.0 MiB
+                            held after                66.7 MiB
+  2. Optimize                     peak   130.7 MiB   130.8 MiB
+                            held after                66.7 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+    [4] B.O. Roos, R. Lindh, P.-A. Malmqvist, V. Veryazov, P.-O. Widmark. J. Phys. Chem. A 108 (2004) 2851-2858. doi:10.1021/jp031064+
+    [5] P.-O. Widmark, P.-A. Malmqvist, B.O. Roos. Theor. Chim. Acta 77 (1990) 291-306. doi:10.1007/bf01120130
+  Integrals
+    [6] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [7] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [8] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  DFT integration grid
+    [9] O. Treutler, R. Ahlrichs, "Efficient molecular numerical integration schemes", J. Chem. Phys. 102, 346-354 (1995). doi:10.1063/1.469408
+    [10] V. I. Lebedev, D. N. Laikov, "A quadrature formula for the sphere of the 131st algebraic order of accuracy", unpublished work (1999)
+    [11] A. D. Becke, "A multicenter numerical integration scheme for polyatomic molecules", J. Chem. Phys. 88, 2547-2553 (1988). doi:10.1063/1.454033
+  Exchange-correlation functionals
+    [12] S. Lehtola, C. Steigemann, M. J.T. Oliveira, and M. A.L. Marques.,  SoftwareX 7, 1–5 (2018). doi:10.1016/j.softx.2017.11.002
+    [13] J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996). doi:10.1103/PhysRevLett.77.3865
+    [14] J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997). doi:10.1103/PhysRevLett.78.1396
+  SCF
+    [15] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [16] W. Kohn, L. J. Sham, "Self-consistent equations including exchange and correlation effects", Phys. Rev. 140, A1133-A1138 (1965). doi:10.1103/PhysRev.140.A1133
+    [17] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [18] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [19] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [20] X. Hu, W. Yang, "Accelerating self-consistent field convergence with the augmented Roothaan-Hall energy function", J. Chem. Phys. 132, 054109 (2010). doi:10.1063/1.3304922
+    [21] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [22] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [23] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [24] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+  Population analysis
+    [25] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [26] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [27] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Geometry optimization
+    [28] A. Banerjee, N. Adams, J. Simons, R. Shepard, "Search for stationary points on surfaces", J. Phys. Chem. 89, 52-57 (1985). doi:10.1021/j100247a015
+    [29] E. Besalú, J. M. Bofill, "On the automatic restricted-step rational-function-optimization method", Theor. Chem. Acc. 100, 265-274 (1998). doi:10.1007/s002140050387
+    [30] R. Lindh, A. Bernhardsson, G. Karlström, P.-Å. Malmqvist, "On the use of a Hessian model function in molecular geometry optimizations", Chem. Phys. Lett. 241, 423-428 (1995). doi:10.1016/0009-2614(95)00646-L
+    [31] A. Blondel, M. Karplus, "New formulation for derivatives of torsion angles and improper torsion angles in molecular mechanics: Elimination of singularities", J. Comput. Chem. 17, 1132-1141 (1996). doi:10.1002/(SICI)1096-987X(19960715)17:9<1132::AID-JCC5>3.0.CO;2-T
+    [32] C. G. Broyden, "The convergence of a class of double-rank minimization algorithms 1. General considerations", IMA J. Appl. Math. 6, 76-90 (1970). doi:10.1093/imamat/6.1.76
+    [33] R. Fletcher, "A new approach to variable metric algorithms", Comput. J. 13, 317-322 (1970). doi:10.1093/comjnl/13.3.317
+    [34] D. Goldfarb, "A family of variable-metric methods derived by variational means", Math. Comp. 24, 23-26 (1970). doi:10.1090/S0025-5718-1970-0258249-6
+    [35] D. F. Shanno, "Conditioning of quasi-Newton methods for function minimization", Math. Comp. 24, 647-656 (1970). doi:10.1090/S0025-5718-1970-0274029-X
+  Integral derivatives
+    [36] T. Helgaker, P. R. Taylor, "On the evaluation of derivatives of Gaussian integrals", Theor. Chim. Acta 83, 177-183 (1992). doi:10.1007/BF01132826
+  Nuclear gradients
+    [37] B. G. Johnson, P. M. W. Gill, J. A. Pople, "The performance of a family of density functional methods", J. Chem. Phys. 98, 5612-5626 (1993). doi:10.1063/1.464906
+    [38] P. Pulay, "Ab initio calculation of force constants and equilibrium geometries in polyatomic molecules. I. Theory", Mol. Phys. 17, 197-204 (1969). doi:10.1080/00268976900100941
+  BibTeX                    /private/tmp/claude-503/-Users-edl-Source-aedelsten-cleanup-facett-devel/51e04d95-aba9-4c86-ab12-6b4230a7ce91/scratchpad/jobs/optimize_embedded/water.bib

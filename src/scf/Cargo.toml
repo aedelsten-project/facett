@@ -1,0 +1,22 @@
+[package]
+name = "scf"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+# Restricted and unrestricted Hartree-Fock/Kohn-Sham and their solver.
+
+[dependencies]
+instrumentation = { workspace = true }
+aedelsten = { workspace = true }
+hdf5 = { path = "../hdf5" }
+integrals = { path = "../integrals" }
+orbitals = { path = "../orbitals" }
+report = { path = "../report" }
+runtime = { path = "../runtime" }
+xc = { path = "../xc" }
+
+[dev-dependencies]
+runtime = { path = "../runtime", features = ["test-support"] }
+

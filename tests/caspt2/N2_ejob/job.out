@@ -1,0 +1,760 @@
+Facett 0.1.0 (no MPI)
+
+Calculation
+-----------
+  Input                     N2.inp
+  Basis functions           28
+  Contraction               general
+  Job                       6 stages: SCF, then CASSCF, then CASPT2, then CASSCF, then CASPT2, then SI
+  Method                    Hartree-Fock, restricted
+  Charge / multiplicity     0 / 1
+  SCF convergence           1e-10 (largest error element), at most 128 iterations
+  Electrons                 14
+  BLAS                      Accelerate (single-threaded) per rank
+  Threads                   1 per rank (auto: Accelerate threading off, a count turns it on)
+  Nucleus                   point
+  Population analysis       Mulliken
+  Symmetry                  C1 (`facett symmetry -f <input>` shows the molecule's group)
+  Start guess               model Fockian
+  ERI storage               Stored, S1 (dense), set by --eri-storage
+  Screening                 Schwarz 1e-9 to 1e-11 in steps of 10 (the ERI data and the stages after the SCF at 1e-11), overlap 1e-13
+  Scratch                   /var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett_N2_81643
+
+Integral library memory (per rank)
+----------------------------------
+  qm region                 3.4 KiB
+  shell pairs               3.3 KiB
+  workspace                 64.0 MiB
+  Total                     64.0 MiB
+
+Memory plan: system (per rank)
+------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Integral library                    64.0 MiB  workspace included
+  Integrals, stored ERIs              4.7 MiB
+  Other                               151.4 KiB  the rest of the heap, measured
+  Planned                             68.9 MiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Kept for the stages                 1.4 MiB (CASPT2's least, estimated)
+  Heap, Setup               69.0 MiB at most (planned 68.9 MiB), 68.9 MiB held after it (measured)
+
+Stage 1 of 6: SCF
+-----------------
+
+SCF setup
+---------
+  Linear dependencies       none
+
+Memory plan: SCF stage (per rank)
+---------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            68.9 MiB (measured: what the process holds before this plan)
+  Solver history                      324.8 KiB  densities, Fock matrices and errors of 10 iterations, 8 quasi-Newton pairs
+  Planned                             324.8 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  of which the SCF's own              79.9 KiB (orthonormalizer, orbitals, Fock/density scratch, incremental builds' references, DFT grid), with 4.7 MiB of integrals
+
+SCF iterations
+--------------
+  iter           energy (Eh)        change   RMS error   max error  step                             time (s)
+     1       -108.7225860208                  5.234e-2    4.342e-1  start                                0.01
+     2       -108.9469929465    -2.2441e-1    9.615e-3    6.958e-2  EDIIS                                0.00
+     3       -108.9541708102    -7.1779e-3    1.932e-3    1.749e-2  EDIIS+DIIS (70%)                     0.00
+     4       -108.9545421101    -3.7130e-4    3.000e-4    2.448e-3  EDIIS+DIIS (17%)                     0.00
+     5       -108.9545524119    -1.0302e-5    7.926e-5    5.881e-4  quasi-Newton (0)                     0.00
+     6       -108.9545531905    -7.7867e-7    4.731e-6    3.086e-5  quasi-Newton (1)                     0.00
+     7       -108.9545531927    -2.1197e-9    7.246e-7    7.095e-6  quasi-Newton (2)                     0.00
+     8       -108.9545531927   -6.7303e-11    1.116e-7    9.362e-7  quasi-Newton (3)                     0.00
+     9       -108.9545531927   -1.3074e-12    1.885e-8    1.743e-7  quasi-Newton (4)                     0.00
+    10       -108.9545531927   -1.4211e-13    3.185e-9    3.180e-8  quasi-Newton (5)                     0.00
+    11       -108.9545531927   -5.6843e-14   3.298e-10    2.564e-9  quasi-Newton (6)                     0.00
+    12       -108.9545531927    1.7053e-13   2.835e-11   2.856e-10  quasi-Newton (7)                     0.00
+    13       -108.9545531927      0.0000e0   5.048e-12   5.276e-11  quasi-Newton (8)                     0.00
+Converged to energy -108.9545531927
+
+Result
+------
+  Final energy              -108.9545531927 Eh
+  Converged                 yes
+
+SCF Mulliken population analysis
+--------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  N1                 N2
+  ---------------    ---------------
+   1s      2.0010     1s      2.0010
+   2s      1.8222     2s      1.8222
+   3s     -0.0781     3s     -0.0781
+   2p      3.4873     2p      3.4873
+   3p     -0.2983     3p     -0.2983
+   3d      0.0659     3d      0.0659
+  ---------------    ---------------
+  Sum      7.0000    Sum      7.0000
+  Charge   0.0000    Charge   0.0000
+
+  Centre      Charge   Valence
+  ----------------------------
+  N1          0.0000    2.9284
+  N2          0.0000    2.9284
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  N1-N2       2.9284
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.scf.h5
+  Heap, 1. SCF              69.3 MiB at most (planned 69.3 MiB), 68.9 MiB held after it (measured)
+
+Stage 2 of 6: CASSCF
+--------------------
+
+CASSCF
+------
+  Orbitals                  the SCF of this run (SCF energy -108.9545531927)
+  Orbital spaces            4 inactive, 6 active, 18 secondary (CAS around the Fermi level)
+  Active orbitals           5 6 7 8 9 10 (in the file's numbering)
+  By occupation             5 (2.000000, -0.626515), 6 (2.000000, -0.609584), 7 (2.000000, -0.609584), 8 (0.000000, 0.177437), 9 (0.000000, 0.177437), 10 (0.000000, 0.595683) (occupation, energy)
+  Nearest left out          inactive 4 (2.000000, -0.773009), secondary 11 (0.000000, 0.818845)
+  Active space              CAS(6,6), 2S+1 = 1, M_s = 0
+
+Memory plan: CASSCF stage (per rank)
+------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.3 MiB (measured: what the process holds before this plan)
+  Orbital step                        248.1 KiB  gradient, perturbative model, quasi-Newton, rotation, at most
+  CI solver                           188.8 KiB  Davidson 8 vectors per root
+  CI passes                           18.8 KiB  4 vectors per pass
+  Planned                             455.6 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Active-space solver       CI (CSFs), dimension 175, 2 root(s)
+  Rotations                 204 (frozen orbitals, rotations within a space and between labels excluded)
+  iter                   E           dE      max|g|    max step  solver       CI  step   QN   time (s)
+     1     -108.8278177949            -    9.725e-2     1.373e0      0    1.0e-7    PT    0       0.01
+     2     -108.8438864147    -1.607e-2    7.480e-2    6.546e-1      3    1.0e-3    PT    0       0.00
+     3     -108.8660077978    -2.212e-2    4.535e-2     2.343e0      3    1.0e-3    QN    1       0.00
+     4     -108.8736245235    -7.617e-3    2.509e-2    2.608e-1      3    1.0e-3    QN    1       0.00
+     5     -108.8779918298    -4.367e-3    9.764e-3    1.993e-1      3    1.0e-3    QN    2       0.00
+     6     -108.8797798935    -1.788e-3    2.081e-2    4.272e-2      3    1.0e-3    QN    3       0.00
+     7     -108.8800953179    -3.154e-4    7.384e-3    2.424e-2      2    1.0e-3    QN    4       0.00
+     8     -108.8801464975    -5.118e-5    1.350e-3    1.209e-3      2    5.6e-4    QN    5       0.00
+     9     -108.8801470363    -5.389e-7    4.726e-4    2.357e-4      1    2.3e-4    QN    6       0.00
+    10     -108.8801471110    -7.462e-8    7.817e-5    9.533e-5      2    2.3e-5    QN    7       0.00
+    11     -108.8801471130    -2.091e-9    1.012e-5    1.844e-5      1    8.6e-6    QN    8       0.00
+    12     -108.8801471132   -1.166e-10    1.832e-6    3.012e-6      2    1.4e-6    QN    8       0.00
+    13     -108.8801471132   -2.132e-12    4.093e-7    4.906e-7      1    3.4e-7    QN    8       0.00
+    14     -108.8801471132   -1.421e-13    1.550e-7    1.420e-7      2    1.0e-7    QN    8       0.00
+    15     -108.8801471132     +0.000e0    2.549e-8    3.488e-8      0    1.0e-7    QN    8       0.00
+    16     -108.8801471132   -5.684e-14    5.278e-9    8.818e-9      0    1.0e-7    QN    8       0.00
+    17     -108.8801471132   +5.684e-14    3.254e-9    7.024e-9      0    1.0e-7    QN    8       0.00
+
+CASSCF result
+-------------
+  Converged                 yes, after 17 macro-iterations (largest gradient element 3.254e-9)
+  State-averaged energy     -108.8801471132 Eh (equal weights, 2 states; what was optimized, not a state's energy)
+  Natural occupations       1.9845 1.7117 1.7117 0.2882 0.2882 0.0157 (averaged density; the active orbitals below are these, in this order)
+
+CASSCF states
+-------------
+  State           Energy (Eh)   E - E(1) (eV)       <S^2>    Weight
+      1       -109.0793168766        0.000000    0.000000    0.5000
+      2       -108.6809773497       10.839371    0.000000    0.5000
+
+State 1
+-------
+  Energy                    -109.0793168766 Eh
+  <S^2>                     0.000000
+  Weight                    0.5000
+  Natural occupations       1.9832 1.9380 1.9380 0.0619 0.0619 0.0171
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 6, as above)
+  Occupation   Coefficient      Weight
+  222000          0.965540    0.932268
+  220020         -0.126899    0.016103
+  202200         -0.126899    0.016103
+  2udud0          0.109530    0.011997
+  2uudd0          0.085759    0.007355
+  ud2u0d          0.053225    0.002833
+  u2d0ud          0.053225    0.002833
+
+State 2
+-------
+  Energy                    -108.6809773497 Eh
+  <S^2>                     0.000000
+  Weight                    0.5000
+  Natural occupations       1.9858 1.4854 1.4854 0.5145 0.5145 0.0143
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 6, as above)
+  Occupation   Coefficient      Weight
+  22ud00         -0.699447    0.489226
+  2u20d0          0.699447    0.489226
+  2u02d0         -0.070858    0.005021
+  20ud20          0.070858    0.005021
+
+  Occupation strings: 2 doubly occupied, 0 empty, u/d an open shell coupled up/down (genealogical, in orbital order).
+
+State 1 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  N1                 N2
+  ---------------    ---------------
+   1s      2.0014     1s      2.0014
+   2s      1.8122     2s      1.8122
+   3s     -0.0403     3s     -0.0403
+   2p      3.5149     2p      3.5149
+   3p     -0.3501     3p     -0.3501
+   3d      0.0620     3d      0.0620
+  ---------------    ---------------
+  Sum      7.0000    Sum      7.0000
+  Charge   0.0000    Charge   0.0000
+
+  Centre      Charge   Valence
+  ----------------------------
+  N1          0.0000    2.6174
+  N2          0.0000    2.6174
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  N1-N2       2.6174
+
+
+State 2 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  N1                 N2
+  ---------------    ---------------
+   1s      2.0014     1s      2.0014
+   2s      1.8120     2s      1.8120
+   3s     -0.0405     3s     -0.0405
+   2p      3.4664     2p      3.4664
+   3p     -0.2928     3p     -0.2928
+   3d      0.0535     3d      0.0535
+  ---------------    ---------------
+  Sum      7.0000    Sum      7.0000
+  Charge   0.0000    Charge   0.0000
+
+  Centre      Charge   Valence
+  ----------------------------
+  N1          0.0000    1.3357
+  N2          0.0000    1.3357
+  ----------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  N1-N2       1.3357
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.casscf.h5
+  Heap, 2. CASSCF           72.9 MiB at most (planned 69.8 MiB), 68.9 MiB held after it (measured)
+
+Stage 3 of 6: CASPT2
+--------------------
+  Reference                 the CASSCF of this run (energy -108.8801471132)
+  Workspace for the walk    64.1 MiB (80.9 KiB more, the half transform's row buffers for the planned batch)
+  Method                    CASPT2
+  IPEA shift                0
+  Imaginary shift           0
+
+Memory plan: CASPT2/NEVPT2 stage (per rank)
+-------------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.4 MiB (measured: what the process holds before this plan)
+  Integral classes                    245.5 KiB  each root's in turn; the secondary pairs split over the ranks
+  Densities                           739.4 KiB  gamma1-3, F4
+  integrals: X batch and its quarters 1.9 MiB  X whole, one walk (symmetric)
+  densities: density scratch          4.2 MiB  3-RDM: 36 of 36 tu at once
+  CASPT2 solve: amplitudes, metrics, couplings10.8 MiB  at most
+  Planned                             11.8 MiB (persistent + phase "CASPT2 solve")
+  Left while it runs                  1.92 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Half-transformed ERIs     all 10 inactive and active orbitals in one batch, one symmetric walk, 612.5 KiB (each rank its own), one walk for all roots, rotated per root; n = 28
+
+CASPT2, root 1
+--------------
+  Heap with the classes               72.3 MiB held, 76.5 MiB at most in this stage so far (measured)
+  Reference energy          -109.0793168766
+  E2 (CASPT2)               -0.1784370793
+  CASPT2 energy             -109.2577539559
+  Reference weight          0.953573
+  Expected weight           0.90 (0.87 to 0.93): (1 + a)^(-N/2), N = 14 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  E2 without couplings      -0.1761046396
+  Iterations                12 (residual 9.283e-11)
+  Case                 E2        uncoupled
+  A         -0.0021721823    -0.0018510860
+  B+        -0.0083592555    -0.0080026457
+  B-        -0.0000002255    -0.0000002085
+  C         -0.0132843579    -0.0138898610
+  D         -0.0518319795    -0.0513356949
+  E+        -0.0068759649    -0.0063538091
+  E-        -0.0003019341    -0.0003916862
+  F+        -0.0266545660    -0.0266655164
+  F-        -0.0246405524    -0.0244359200
+  G+        -0.0143741627    -0.0140853028
+  G-        -0.0125125970    -0.0123176195
+  H+        -0.0172284859    -0.0165660139
+  H-        -0.0002008155    -0.0002092756
+  Heap, root solved         72.3 MiB held, 78.6 MiB at most in this root (measured)
+  Heap, root kept           72.3 MiB held, 78.6 MiB at most in this root (measured)
+
+CASPT2, root 2
+--------------
+  Heap with the classes               72.3 MiB held, 78.6 MiB at most in this stage so far (measured)
+  Reference energy          -108.6809773497
+  E2 (CASPT2)               -0.2052178448
+  CASPT2 energy             -108.8861951945
+  Reference weight          0.938767
+  Expected weight           0.90 (0.87 to 0.93): (1 + a)^(-N/2), N = 14 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  E2 without couplings      -0.2043718077
+  Iterations                13 (residual 4.001e-11)
+  Case                 E2        uncoupled
+  A         -0.0017231995    -0.0018066619
+  B+        -0.0051941644    -0.0049605530
+  B-        -0.0008435998    -0.0010674596
+  C         -0.0320579022    -0.0332899832
+  D         -0.0587006593    -0.0587618005
+  E+        -0.0066208155    -0.0061100188
+  E-        -0.0002789057    -0.0003563598
+  F+        -0.0302315127    -0.0302549805
+  F-        -0.0211656313    -0.0207857702
+  G+        -0.0167319917    -0.0162746329
+  G-        -0.0142112536    -0.0138968866
+  H+        -0.0172569579    -0.0165969511
+  H-        -0.0002012511    -0.0002097494
+  Heap, root solved         72.3 MiB held, 78.5 MiB at most in this root (measured)
+  Heap, root kept           72.3 MiB held, 78.5 MiB at most in this root (measured)
+  Heap at the end           69.1 MiB held, 78.6 MiB at most in this stage so far (measured)
+  PT2 file                  /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.pt2.h5 (for an SI: caspt2)
+  Heap, 3. CASPT2           78.6 MiB at most (planned 81.2 MiB), 68.9 MiB held after it (measured)
+
+Stage 4 of 6: CASSCF
+--------------------
+
+CASSCF
+------
+  Orbitals                  the CASSCF of this run (energy -108.8801471132)
+  Orbital spaces            4 inactive, 6 active, 18 secondary (CAS around the Fermi level)
+  Active orbitals           5 6 7 8 9 10 (in the file's numbering)
+  By occupation             5 (1.984494, -0.982030), 6 (1.711713, -0.549539), 7 (1.711714, -0.549539), 8 (0.288195, 0.161776), 9 (0.288195, 0.161776), 10 (0.015689, 1.271508) (occupation, energy)
+  Nearest left out          inactive 4 (2.000000, -0.760923), secondary 11 (0.000000, 0.703323)
+  Active space              CAS(6,6), 2S+1 = 3, M_s = 1
+
+Memory plan: CASSCF stage (per rank)
+------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.3 MiB (measured: what the process holds before this plan)
+  Orbital step                        248.1 KiB  gradient, perturbative model, quasi-Newton, rotation, at most
+  CI solver                           199.0 KiB  Davidson 8 vectors per root
+  CI passes                           10.5 KiB  4 vectors per pass
+  Planned                             457.6 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  CI guess                  not the stored CI: it holds CSFs of 2S = 0, 2M_s = 2, CAS(6,6), dimension 175; this space needs CSFs of 2S = 2, 2M_s = 2, CAS(6,6), dimension 189
+  Active-space solver       CI (CSFs), dimension 189, 2 root(s)
+  Rotations                 204 (frozen orbitals, rotations within a space and between labels excluded)
+  iter                   E           dE      max|g|    max step  solver       CI  step   QN   time (s)
+     1     -108.7557559872            -    4.974e-2    3.024e-2      0    1.0e-7    PT    0       0.01
+     2     -108.7570769874    -1.321e-3    8.952e-3    1.249e-2      1    1.0e-3    QN    1       0.00
+     3     -108.7572053855    -1.284e-4    2.177e-3    4.302e-3      1    1.0e-3    QN    2       0.00
+     4     -108.7572087238    -3.338e-6    5.474e-4    3.578e-3      1    3.6e-4    QN    3       0.00
+     5     -108.7572095648    -8.410e-7    3.238e-4    6.859e-4      2    5.8e-5    QN    4       0.00
+     6     -108.7572096178    -5.295e-8    1.651e-4    3.040e-4      1    2.9e-5    QN    5       0.00
+     7     -108.7572096301    -1.231e-8    2.547e-5    6.249e-6      1    7.3e-6    QN    6       0.00
+     8     -108.7572096305   -3.973e-10    7.972e-6    6.423e-6      1    3.5e-6    QN    7       0.00
+     9     -108.7572096305   -2.598e-11    1.401e-6    7.751e-7      1    6.3e-7    QN    8       0.00
+    10     -108.7572096305   -8.384e-13    4.172e-7    3.570e-7      1    1.6e-7    QN    8       0.00
+    11     -108.7572096305   -5.684e-14    9.726e-8    7.601e-8      1    1.0e-7    QN    8       0.01
+    12     -108.7572096305   -8.527e-14    2.690e-8    1.199e-8      1    1.0e-7    QN    8       0.01
+    13     -108.7572096305   +7.105e-14    1.880e-9    1.196e-8      0    1.0e-7    QN    8       0.00
+    14     -108.7572096305     +0.000e0    2.174e-9    2.184e-7      1    1.0e-7    QN    8       0.00
+
+CASSCF result
+-------------
+  Converged                 yes, after 14 macro-iterations (largest gradient element 2.174e-9)
+  State-averaged energy     -108.7572096305 Eh (equal weights, 2 states; what was optimized, not a state's energy)
+  Natural occupations       1.9857 1.4726 1.4726 0.5273 0.5273 0.0145 (averaged density; the active orbitals below are these, in this order)
+
+CASSCF states
+-------------
+  State           Energy (Eh)   E - E(1) (eV)       <S^2>    Weight
+      1       -108.7837759830        0.000000    2.000000    0.5000
+      2       -108.7306432781        1.445815    2.000000    0.5000
+
+State 1
+-------
+  Energy                    -108.7837759830 Eh
+  <S^2>                     2.000000
+  Weight                    0.5000
+  Natural occupations       1.9846 1.4679 1.4679 0.5320 0.5320 0.0155
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 6, as above)
+  Occupation   Coefficient      Weight
+  22uu00         -0.692170    0.479100
+  2u20u0          0.692170    0.479100
+  2u02u0         -0.120652    0.014557
+  20uu20          0.120652    0.014557
+
+State 2
+-------
+  Energy                    -108.7306432781 Eh
+  <S^2>                     2.000000
+  Weight                    0.5000
+  Natural occupations       1.9868 1.4772 1.4772 0.5227 0.5227 0.0134
+
+  CSFs with |c| >= 0.05 in the final active orbitals (1 to 6, as above)
+  Occupation   Coefficient      Weight
+  2u20u0          0.540320    0.291945
+  22uu00          0.540320    0.291945
+  22u0u0         -0.439837    0.193456
+  2u2u00          0.439837    0.193456
+  2u02u0         -0.074927    0.005614
+  20uu20         -0.074927    0.005614
+  2u0u20         -0.060993    0.003720
+  20u2u0          0.060993    0.003720
+  (40 largest shown or kept: 0.999924 of the norm)
+
+  Occupation strings: 2 doubly occupied, 0 empty, u/d an open shell coupled up/down (genealogical, in orbital order).
+
+State 1 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  N1        total     spin    N2        total     spin
+  ------------------------    ------------------------
+   1s      2.0016   0.0000     1s      2.0016   0.0000
+   2s      1.8090   0.0005     2s      1.8090   0.0005
+   3s     -0.0232  -0.0002     3s     -0.0232  -0.0002
+   2p      3.4593   0.9947     2p      3.4593   0.9947
+   3p     -0.3023  -0.0073     3p     -0.3023  -0.0073
+   3d      0.0557   0.0122     3d      0.0557   0.0122
+  ------------------------    ------------------------
+  Sum      7.0000   1.0000    Sum      7.0000   1.0000
+  Charge   0.0000             Charge   0.0000
+
+  Centre      Charge      Spin   Valence
+  --------------------------------------
+  N1          0.0000    1.0000    1.2521
+  N2          0.0000    1.0000    1.2521
+  --------------------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  N1-N2       1.2521
+
+
+State 2 Mulliken population analysis
+------------------------------------
+  Mulliken gross populations per shell (n = k + l for the k-th function of each l, after any AIMP core)
+
+  N1        total     spin    N2        total     spin
+  ------------------------    ------------------------
+   1s      2.0016   0.0000     1s      2.0016   0.0000
+   2s      1.8089   0.0001     2s      1.8089   0.0001
+   3s     -0.0234   0.0000     3s     -0.0234   0.0000
+   2p      3.4610   0.9948     2p      3.4610   0.9948
+   3p     -0.3041  -0.0072     3p     -0.3041  -0.0072
+   3d      0.0560   0.0123     3d      0.0560   0.0123
+  ------------------------    ------------------------
+  Sum      7.0000   1.0000    Sum      7.0000   1.0000
+  Charge   0.0000             Charge   0.0000
+
+  Centre      Charge      Spin   Valence
+  --------------------------------------
+  N1          0.0000    1.0000    1.2742
+  N2          0.0000    1.0000    1.2742
+  --------------------------------------
+  Total       0.0000
+
+  Mayer bond orders (>= 0.01)
+
+  N1-N2       1.2742
+
+  Orbital file              /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.casscf.2.h5
+  Heap, 4. CASSCF           71.4 MiB at most (planned 69.8 MiB), 69.0 MiB held after it (measured)
+
+Stage 5 of 6: CASPT2
+--------------------
+  Reference                 the CASSCF of this run (energy -108.7572096305)
+  Workspace for the walk    64.1 MiB (80.9 KiB more, the half transform's row buffers for the planned batch)
+  Method                    CASPT2
+  IPEA shift                0
+  Imaginary shift           0
+
+Memory plan: CASPT2/NEVPT2 stage (per rank)
+-------------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.4 MiB (measured: what the process holds before this plan)
+  Integral classes                    245.5 KiB  each root's in turn; the secondary pairs split over the ranks
+  Densities                           739.4 KiB  gamma1-3, F4
+  integrals: X batch and its quarters 1.9 MiB  X whole, one walk (symmetric)
+  densities: density scratch          2.4 MiB  3-RDM: 36 of 36 tu at once
+  CASPT2 solve: amplitudes, metrics, couplings10.8 MiB  at most
+  Planned                             11.8 MiB (persistent + phase "CASPT2 solve")
+  Left while it runs                  1.92 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+  Half-transformed ERIs     all 10 inactive and active orbitals in one batch, one symmetric walk, 612.5 KiB (each rank its own), one walk for all roots, rotated per root; n = 28
+
+CASPT2, root 1
+--------------
+  Heap with the classes               72.3 MiB held, 74.7 MiB at most in this stage so far (measured)
+  Reference energy          -108.7837759830
+  E2 (CASPT2)               -0.1930518954
+  CASPT2 energy             -108.9768278783
+  Reference weight          0.944205
+  Expected weight           0.90 (0.87 to 0.93): (1 + a)^(-N/2), N = 14 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  E2 without couplings      -0.1902843629
+  Iterations                14 (residual 3.332e-11)
+  Case                 E2        uncoupled
+  A         -0.0046356895    -0.0038430507
+  B+        -0.0047389552    -0.0045072693
+  B-        -0.0002641918    -0.0003374589
+  C         -0.0229442784    -0.0242991578
+  D         -0.0562829965    -0.0556423495
+  E+        -0.0070657707    -0.0064819996
+  E-        -0.0002437869    -0.0002919710
+  F+        -0.0188961459    -0.0188367172
+  F-        -0.0282860958    -0.0279435281
+  G+        -0.0166528747    -0.0162440399
+  G-        -0.0148937881    -0.0143927618
+  H+        -0.0179413771    -0.0172554766
+  H-        -0.0002059448    -0.0002085824
+  Heap, root solved         72.3 MiB held, 78.8 MiB at most in this root (measured)
+  Heap, root kept           72.3 MiB held, 78.8 MiB at most in this root (measured)
+
+CASPT2, root 2
+--------------
+  Heap with the classes               72.3 MiB held, 78.8 MiB at most in this stage so far (measured)
+  Reference energy          -108.7306432781
+  E2 (CASPT2)               -0.1976154237
+  CASPT2 energy             -108.9282587018
+  Reference weight          0.943284
+  Expected weight           0.90 (0.87 to 0.93): (1 + a)^(-N/2), N = 14 correlated electrons, a = 0.015 (0.02 to 0.01); a rough guide, not a test
+  E2 without couplings      -0.1955471266
+  Iterations                13 (residual 2.563e-11)
+  Case                 E2        uncoupled
+  A         -0.0029511207    -0.0025495215
+  B+        -0.0049706169    -0.0047351406
+  B-        -0.0002555627    -0.0003372766
+  C         -0.0267862436    -0.0280455740
+  D         -0.0568182318    -0.0565527194
+  E+        -0.0070670816    -0.0064857609
+  E-        -0.0002433927    -0.0002919554
+  F+        -0.0244774482    -0.0244520592
+  F-        -0.0243931035    -0.0240471634
+  G+        -0.0166727364    -0.0162145884
+  G-        -0.0148321938    -0.0143721050
+  H+        -0.0179417502    -0.0172546893
+  H-        -0.0002059416    -0.0002085729
+  Heap, root solved         72.3 MiB held, 78.9 MiB at most in this root (measured)
+  Heap, root kept           72.3 MiB held, 78.9 MiB at most in this root (measured)
+  Heap at the end           69.2 MiB held, 78.9 MiB at most in this stage so far (measured)
+  PT2 file                  /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.pt2.2.h5 (for an SI: caspt2)
+  Heap, 5. CASPT2           78.9 MiB at most (planned 81.2 MiB), 69.0 MiB held after it (measured)
+
+Stage 6 of 6: SI
+----------------
+  Run 1 energies            SS-CASPT2 (EJOB)
+  Run 2 energies            SS-CASPT2 (EJOB)
+
+State interaction of several runs
+---------------------------------
+  Run 1                     2S+1 = 1, 2 state(s)
+  Run 2                     2S+1 = 3, 2 state(s)
+  Between runs              biorthonormal orbitals: same spin H, S and transition densities; spin-orbit coupling between spins differing by one
+  Energies                  CASPT2 (EJOB or HEFF, per run): same spin H_ij = S_ij (H_ii + H_jj) / 2; couplings and moments from CASSCF
+
+Memory plan: state interaction (per rank)
+-----------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.2 MiB (measured: what the process holds before this plan)
+  CI vectors                          2.7 KiB  2 state(s)
+  Transition densities                864 B
+  Planned                             3.6 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+
+State interaction
+-----------------
+  States                    2 of one CASSCF (2S+1 = 1), 2 level(s)
+  Route                     one run: shared orbitals, orthonormal eigenstates (no biorthonormalization)
+  Energies                  CASPT2 (EJOB: SS per state, sorted; HEFF: the MS-CASPT2 states); moments from the CASSCF wave functions
+  Dipoles                   length gauge, about the origin (independent of it between orthogonal states)
+  Levels                    roots within 1e-5 Eh of a level's lowest
+  Highest level             not checked (the CI solved no extra roots)
+
+  Level           Energy (Eh)   E - E(1) (eV)   Roots      States
+      1       -109.2577539559        0.000000       1           1
+      2       -108.8861951945       10.110629       1           2
+
+  Oscillator strengths, summed over the final level's roots and averaged over the initial level's
+  (none from 1e-5 up)
+  1 transition(s) below 1e-5 not printed
+
+Memory plan: state interaction (per rank)
+-----------------------------------------
+  Budget                              2.00 GiB (default; --memory <GiB> to change)
+  Held now                            69.2 MiB (measured: what the process holds before this plan)
+  CI vectors                          3.0 KiB  2 state(s)
+  Transition densities                1.7 KiB  and spin densities
+  Planned                             4.6 KiB (persistent)
+  Left while it runs                  1.93 GiB of 2.00 GiB
+  Left after it                       1.93 GiB of 2.00 GiB (its phases freed)
+
+State interaction
+-----------------
+  States                    2 of one CASSCF (2S+1 = 3), 2 level(s)
+  Route                     one run: shared orbitals, orthonormal eigenstates (no biorthonormalization)
+  Energies                  CASPT2 (EJOB: SS per state, sorted; HEFF: the MS-CASPT2 states); moments from the CASSCF wave functions
+  Dipoles                   length gauge, about the origin (independent of it between orthogonal states)
+  Levels                    roots within 1e-5 Eh of a level's lowest
+  Highest level             not checked (the CI solved no extra roots)
+
+  Level           Energy (Eh)   E - E(1) (eV)   Roots      States
+      1       -108.9768278783        0.000000       1           1
+      2       -108.9282587018        1.321635       1           2
+
+  Oscillator strengths, summed over the final level's roots and averaged over the initial level's
+  (none from 1e-5 up)
+  1 transition(s) below 1e-5 not printed
+
+Spin-free states of several runs
+--------------------------------
+  Linear dependence         overlap eigenvalues below 1e-6 dropped
+
+  2S+1 = 1: 2 state(s) from 2 run state(s), 0 dropped
+      1       -109.2577539559
+      2       -108.8861951945
+
+  2S+1 = 3: 2 state(s) from 2 run state(s), 0 dropped
+      1       -108.9768278783
+      2       -108.9282587018
+  State-interaction file    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.states.h5 (0.1 MB)
+  Heap, 6. SI               69.2 MiB at most (planned 69.2 MiB), 68.9 MiB held after it (measured)
+
+Timing
+------
+  seconds                                        calls      time
+  Setup                                              1     0.024
+    Input and core AIMP setup                        1     0.012
+    Shell pairs                                      1    0.0001
+    Workspace                                        1    0.0000
+    Overlap integrals                                1    0.0002
+      oneint::overlap                                1    0.0002
+    Kinetic energy integrals                         1    0.0002
+      oneint::kinetic                                1    0.0002
+    Nuclear attraction integrals                     1    0.0004
+      oneint::point_charge                           1    0.0004
+    Stored ERIs                                      1     0.012
+      eri::in_memory::rows                           1     0.011
+  SCF                                                1     0.022
+    Model Fock guess                                 1    0.0078
+      oneint::projection_overlap                     1    0.0001
+    SCF iterations                                   1     0.012
+      SCF history update                            13    0.0002
+      SCF step                                      12    0.0007
+    Orbital file                                     1    0.0012
+  CASSCF                                             2     0.125
+    Active-space integrals                          33     0.028
+      Active-space J/K and transformation           33     0.028
+    CI (Davidson)                                   33     0.072
+    Active Fock matrix (J/K of D_A)                 31     0.011
+    Orbital gradient                                31    0.0005
+    Orbital step                                    31    0.0020
+      Perturbative super-CI model                   31    0.0017
+      Quasi-Newton (L-BFGS)                         31    0.0003
+    Orbital rotation and orthonormalization         29    0.0038
+    Orbital file                                     2    0.0046
+  CASPT2                                             2     0.512
+    ERI data (Direct)                                2    0.0024
+    CASPT2 densities (3-RDM, F4)                     4     0.015
+    CASPT2 half-transformed ERIs (direct walk)       4     0.016
+      eri::direct::rows                              2     0.015
+        eri::direct::quartets                      462     0.000
+      eri::direct::finish                            2    0.0001
+    CASPT2 integral classes                          4    0.0016
+    CASPT2 solve                                     4     0.385
+      PCG iterations                                 4     0.121
+    Orbital file                                     2     0.062
+  SI                                                 1    0.0049
+    oneint::moment                                   1    0.0002
+    State-interaction transition densities           2    0.0005
+    Orbital file                                     1    0.0040
+  Wall time (rank 0): 0.7 s
+
+Memory, whole run (per rank)
+----------------------------
+                                          rank 0
+  Peak resident (from the OS)          170.3 MiB
+  Peak Rust heap                        78.9 MiB
+  Other (C++ solver, libraries)         91.4 MiB
+
+Memory per stage (Rust heap, per rank)
+--------------------------------------
+                                           planned      rank 0
+  Setup                           peak    68.9 MiB    69.0 MiB
+                            held after                68.9 MiB
+  1. SCF                          peak    69.3 MiB    69.3 MiB
+                            held after                68.9 MiB
+  2. CASSCF                       peak    69.8 MiB    72.9 MiB
+                            held after                68.9 MiB
+  3. CASPT2                       peak    81.2 MiB    78.6 MiB
+                            held after                68.9 MiB
+  4. CASSCF                       peak    69.8 MiB    71.4 MiB
+                            held after                69.0 MiB
+  5. CASPT2                       peak    81.2 MiB    78.9 MiB
+                            held after                69.0 MiB
+  6. SI                           peak    69.2 MiB    69.2 MiB
+                            held after                68.9 MiB
+  planned: the stage's largest memory plan, with what was held when it was made. Rust heap only: the C and
+  C++ libraries (the SCF's solver, HDF5, the BLAS) are not counted; the resident peak above covers them.
+
+References
+----------
+  Program
+    [1] E. D. Larsson, "Facett 0.1.0, a quantum chemistry program", unpublished work (2026)
+    [2] E. D. Larsson, "aedelsten, a molecular integral library", unpublished work (2024)
+  Basis sets and model potentials
+    [3] T.H. Dunning. J. Chem. Phys. 90 (1989) 1007-1023. doi:10.1063/1.456153
+    [4] B.O. Roos, R. Lindh, P.-A. Malmqvist, V. Veryazov, P.-O. Widmark. J. Phys. Chem. A 108 (2004) 2851-2858. doi:10.1021/jp031064+
+  Integrals
+    [5] L. E. McMurchie, E. R. Davidson, "One- and two-electron integrals over Cartesian Gaussian functions", J. Comput. Phys. 26, 218-231 (1978). doi:10.1016/0021-9991(78)90092-X
+    [6] H. B. Schlegel, M. J. Frisch, "Transformation between Cartesian and pure spherical harmonic Gaussians", Int. J. Quantum Chem. 54, 83-87 (1995). doi:10.1002/qua.560540202
+    [7] F. Neese, "The SHARK integral generation and digestion system", J. Comput. Chem. 44, 381-396 (2023). doi:10.1002/jcc.26942
+  SCF
+    [8] C. C. J. Roothaan, "New developments in molecular orbital theory", Rev. Mod. Phys. 23, 69-89 (1951). doi:10.1103/RevModPhys.23.69
+    [9] P. Pulay, "Convergence acceleration of iterative sequences. The case of SCF iteration", Chem. Phys. Lett. 73, 393-398 (1980). doi:10.1016/0009-2614(80)80396-4
+    [10] P. Pulay, "Improved SCF convergence acceleration", J. Comput. Chem. 3, 556-560 (1982). doi:10.1002/jcc.540030413
+    [11] M. Chupin, M.-S. Dupuy, G. Legendre, É. Séré, "Convergence analysis of adaptive DIIS algorithms with application to electronic ground state calculations", ESAIM: Math. Model. Numer. Anal. 55, 2785-2825 (2021). doi:10.1051/m2an/2021069
+    [12] K. N. Kudin, G. E. Scuseria, E. Cancès, "A black-box self-consistent field convergence algorithm: One step closer", J. Chem. Phys. 116, 8255-8261 (2002). doi:10.1063/1.1470195
+    [13] A. J. Garza, G. E. Scuseria, "Comparison of self-consistent field convergence acceleration techniques", J. Chem. Phys. 137, 054110 (2012). doi:10.1063/1.4740249
+    [14] E. Cancès, C. Le Bris, "Can we outperform the DIIS approach for electronic structure calculations?", Int. J. Quantum Chem. 79, 82-90 (2000). doi:10.1002/1097-461X(2000)79:2<82::AID-QUA3>3.0.CO;2-I
+    [15] G. Chaban, M. W. Schmidt, M. S. Gordon, "Approximate second order method for orbital optimization of SCF and MCSCF wavefunctions", Theor. Chem. Acc. 97, 88-95 (1997). doi:10.1007/s002140050241
+    [16] D. C. Liu, J. Nocedal, "On the limited memory BFGS method for large scale optimization", Math. Program. 45, 503-528 (1989). doi:10.1007/BF01589116
+        also for: CASSCF
+  Population analysis
+    [17] R. S. Mulliken, "Electronic population analysis on LCAO-MO molecular wave functions. I", J. Chem. Phys. 23, 1833-1840 (1955). doi:10.1063/1.1740588
+    [18] I. Mayer, "Charge, bond order and valence in the ab initio SCF theory", Chem. Phys. Lett. 97, 270-274 (1983). doi:10.1016/0009-2614(83)80005-0
+    [19] R. A. Evarestov, V. A. Veryazov, "Quantum-chemical definition of the atomic valence in molecules and crystals", Theor. Chim. Acta 81, 95-103 (1991). doi:10.1007/BF01113380
+  Configuration interaction
+    [20] P. J. Knowles, N. C. Handy, "A new determinant-based full configuration interaction method", Chem. Phys. Lett. 111, 315-321 (1984). doi:10.1016/0009-2614(84)85513-X
+    [21] J. Olsen, B. O. Roos, P. Jørgensen, H. J. Aa. Jensen, "Determinant based configuration interaction algorithms for complete and restricted configuration interaction spaces", J. Chem. Phys. 89, 2185-2192 (1988). doi:10.1063/1.455063
+    [22] E. R. Davidson, "The iterative calculation of a few of the lowest eigenvalues and corresponding eigenvectors of large real-symmetric matrices", J. Comput. Phys. 17, 87-94 (1975). doi:10.1016/0021-9991(75)90065-0
+    [23] J. Olsen, P. Jørgensen, J. Simons, "Passing the one-billion limit in full configuration-interaction (FCI) calculations", Chem. Phys. Lett. 169, 463-472 (1990). doi:10.1016/0009-2614(90)85633-N
+  CASSCF
+    [24] B. O. Roos, P. R. Taylor, P. E. M. Siegbahn, "A complete active space SCF method (CASSCF) using a density matrix formulated super-CI approach", Chem. Phys. 48, 157-173 (1980). doi:10.1016/0301-0104(80)80045-0
+    [25] C. Kollmar, K. Sivalingam, B. Helmich-Paris, C. Angeli, F. Neese, "A perturbation-based super-CI approach for the orbital optimization of a CASSCF wave function", J. Comput. Chem. 40, 1463-1470 (2019). doi:10.1002/jcc.25801
+    [26] C. Angeli, S. Evangelisti, R. Cimiraglia, D. Maynau, "A novel perturbation-based complete active space-self-consistent-field algorithm: Application to the direct calculation of localized orbitals", J. Chem. Phys. 117, 10525-10533 (2002). doi:10.1063/1.1521434
+  CASPT2
+    [27] K. Andersson, P.-Å. Malmqvist, B. O. Roos, A. J. Sadlej, K. Wolinski, "Second-order perturbation theory with a CASSCF reference function", J. Phys. Chem. 94, 5483-5488 (1990). doi:10.1021/j100377a012
+    [28] K. Andersson, P.-Å. Malmqvist, B. O. Roos, "Second-order perturbation theory with a complete active space self-consistent field reference function", J. Chem. Phys. 96, 1218-1226 (1992). doi:10.1063/1.462209
+  State interaction
+    [29] P.-Å. Malmqvist, B. O. Roos, "The CASSCF state interaction method", Chem. Phys. Lett. 155, 189-194 (1989). doi:10.1016/0009-2614(89)85347-3
+  BibTeX                    /private/var/folders/1w/lj2p3xs164n81q0bglv6mdxr0000gq/T/facett-test-n2_ejob-81624/N2.bib

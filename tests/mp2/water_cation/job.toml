@@ -1,0 +1,14 @@
+# UMP2 of the water cation/cc-pVDZ (C2v, UHF doublet), all electrons. With the oxygen 1s frozen, a separate run from
+# the SCF's file: `facett mp2 -f water.inp --symmetry auto --from water.scf.h5 --frozen 1`.
+[system]
+system = "water.inp"
+symmetry = "auto"
+
+[[stage]]
+method = "scf"
+charge = 1
+multiplicity = 2
+max-orbital-gradient = 2e-10
+
+[[stage]]
+method = "mp2"

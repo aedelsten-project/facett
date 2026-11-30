@@ -1,0 +1,19 @@
+# `cargo build --release` alone does NOT enable aedelsten's unchecked-arrays
+# feature -- Cargo has no way to make a feature turn on automatically under a
+# given profile (see the comment on the `unchecked-arrays` feature in
+# Cargo.toml). This alias is the actual "fast release build" command: it
+# bundles --release with --features unchecked-arrays so you get both from one
+# word instead of having to remember to type both flags every time.
+[alias]
+release-fast = "build --release --features unchecked-arrays"
+
+# The tests' embedding AIMPs (tests/aimps/EMB-AIMP, MgO from this program's SCEI), found by Ädelsten through
+# AEDELSTEN_BASIS_LIBRARY: it bundles none.
+[env]
+AEDELSTEN_BASIS_LIBRARY = { value = "tests/aimps", relative = true }
+
+# Code generation for the CPU that builds, so the kernels use its vector instructions (AVX2/FMA on x86-64): the binary
+# then runs on that CPU type only, so build on the machine (or a node of the partition) that runs it. A RUSTFLAGS set
+# in the environment replaces this entirely.
+[build]
+rustflags = ["-C", "target-cpu=native"]
